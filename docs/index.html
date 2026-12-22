@@ -1,262 +1,230 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="آية اليوم - القرآن الكريم كاملاً | 114 سورة | 6236 آية | خط عثماني | Daily Quran Ayah">
-    <meta name="theme-color" content="#1a3a52">
-    <title>آية اليوم | Daily Ayah</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Tajawal:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        *{margin:0;padding:0;box-sizing:border-box}
-        :root{
-            --bg:#f0f4f8;--bg2:#e4ecf3;--surface:#ffffff;--text:#1a3a52;--text2:#5a7a92;
-            --gold:#c9a961;--primary:#1a3a52;--primary2:#2a5a7a;--green:#10b981;--red:#ef4444;
-            --border:#d8e4ef;--shadow:0 8px 32px rgba(26,58,82,0.12);--radius:16px;
-        }
-        html[data-theme="dark"]{
-            --bg:#0b1422;--bg2:#111e2e;--surface:#152030;--text:#e5ecf3;--text2:#8aa0b8;
-            --border:#1e3248;--shadow:0 8px 32px rgba(0,0,0,0.3);
-        }
-        body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background 0.4s,color 0.4s}
-        .container{max-width:860px;margin:0 auto;padding:16px}
-        
-        /* Header */
-        .header{background:linear-gradient(135deg,var(--primary) 0%,var(--primary2) 100%);color:#fff;padding:28px 24px;border-radius:var(--radius);margin-bottom:20px;text-align:center;position:relative;overflow:hidden;box-shadow:var(--shadow)}
-        .header::before{content:'';position:absolute;top:-50%;right:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,0.05) 0%,transparent 60%);pointer-events:none}
-        .header h1{font-size:1.8rem;font-weight:700;margin-bottom:4px}
-        .header-sub{font-size:0.85rem;opacity:0.8}
-        .header-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap;gap:8px}
-        .header-date{font-size:0.8rem;opacity:0.75}
-        .header-btns{display:flex;gap:6px;flex-wrap:wrap}
-        .hbtn{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.2);color:#fff;padding:5px 12px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:0.78rem;font-weight:500;transition:all 0.2s}
-        .hbtn:hover{background:rgba(255,255,255,0.25)}
-        
-        /* Tabs */
-        .tabs{display:flex;gap:0;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:20px}
-        .tab{flex:1;padding:12px 8px;border:none;background:none;cursor:pointer;font-family:inherit;font-size:0.82rem;font-weight:600;color:var(--text2);transition:all 0.2s;text-align:center}
-        .tab.active{background:var(--primary);color:#fff}
-        .tab:hover:not(.active){background:var(--bg2)}
-        .tab-content{display:none}.tab-content.active{display:block}
-        
-        /* Cards */
-        .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:16px;box-shadow:var(--shadow);transition:box-shadow 0.2s}
-        .card:hover{box-shadow:0 12px 40px rgba(26,58,82,0.16)}
-        
-        /* Verse display */
-        .verse-badge{display:inline-block;background:linear-gradient(135deg,var(--gold),#d4b872);color:var(--primary);padding:4px 16px;border-radius:100px;font-size:0.78rem;font-weight:700;margin-bottom:16px}
-        .surah-name{font-family:'Amiri',serif;font-size:1.5rem;font-weight:700;color:var(--gold);text-align:center;margin-bottom:4px}
-        .surah-ref{text-align:center;font-size:0.82rem;color:var(--text2);margin-bottom:20px}
-        .verse-ar{font-family:'Amiri Quran','Amiri',serif;font-size:1.65rem;line-height:2.2;text-align:center;color:var(--text);margin-bottom:16px;padding:16px 8px;direction:rtl}
-        .verse-divider{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:16px 0}
-        .verse-en{font-size:0.95rem;line-height:1.8;color:var(--text2);text-align:center;font-style:italic;direction:ltr}
-        
-        /* Source badge */
-        .source-badge{text-align:center;margin-top:16px;font-size:0.7rem;color:var(--text2);opacity:0.7}
-        .source-badge a{color:var(--gold);text-decoration:none}
-        
-        /* Action buttons */
-        .actions{display:flex;gap:8px;justify-content:center;margin:16px 0;flex-wrap:wrap}
-        .abtn{padding:8px 18px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font-family:inherit;font-size:0.82rem;font-weight:600;transition:all 0.2s}
-        .abtn:hover{border-color:var(--gold);color:var(--gold)}
-        .abtn-primary{background:var(--primary);color:#fff;border-color:var(--primary)}
-        .abtn-primary:hover{background:var(--primary2)}
-        .abtn-gold{background:linear-gradient(135deg,var(--gold),#d4b872);color:var(--primary);border:none}
-        
-        /* Surah browser */
-        .search-box{width:100%;padding:10px 16px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.9rem;background:var(--surface);color:var(--text);margin-bottom:12px}
-        .search-box:focus{outline:none;border-color:var(--gold)}
-        .surah-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;max-height:65vh;overflow-y:auto;padding:4px}
-        .surah-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:10px}
-        .surah-item:hover{border-color:var(--gold);background:var(--bg2)}
-        .surah-num{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;flex-shrink:0}
-        .surah-info{flex:1;min-width:0}
-        .surah-info-ar{font-weight:700;font-size:0.95rem}
-        .surah-info-en{font-size:0.72rem;color:var(--text2);direction:ltr;text-align:right}
-        .surah-info-meta{font-size:0.65rem;color:var(--text2);margin-top:2px}
-        
-        /* Surah viewer */
-        .viewer-header{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
-        .viewer-back{padding:6px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface);cursor:pointer;font-family:inherit;font-size:0.8rem;color:var(--text);transition:all 0.2s}
-        .viewer-back:hover{border-color:var(--gold)}
-        .viewer-title{font-family:'Amiri',serif;font-size:1.4rem;font-weight:700;color:var(--gold)}
-        .viewer-meta{font-size:0.78rem;color:var(--text2)}
-        .ayah-list{max-height:70vh;overflow-y:auto;padding:4px}
-        .ayah-item{padding:16px;border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.2s}
-        .ayah-item:hover{background:var(--bg2)}
-        .ayah-item:last-child{border-bottom:none}
-        .ayah-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--primary);font-size:0.72rem;font-weight:700;margin-left:8px;flex-shrink:0}
-        .ayah-text-ar{font-family:'Amiri Quran','Amiri',serif;font-size:1.35rem;line-height:2;display:inline}
-        .ayah-text-en{font-size:0.82rem;color:var(--text2);margin-top:6px;line-height:1.6;direction:ltr;text-align:right}
-        
-        /* Stats */
-        .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
-        .stat{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}
-        .stat-num{font-size:1.5rem;font-weight:700;color:var(--gold)}
-        .stat-label{font-size:0.72rem;color:var(--text2);margin-top:2px}
-        
-        /* Dua card */
-        .dua-card{background:linear-gradient(135deg,rgba(201,169,97,0.08),rgba(201,169,97,0.02));border:1px solid rgba(201,169,97,0.2);border-radius:var(--radius);padding:20px;text-align:center;margin-bottom:16px}
-        .dua-title{font-size:0.82rem;font-weight:600;color:var(--gold);margin-bottom:10px}
-        .dua-ar{font-family:'Amiri',serif;font-size:1.15rem;line-height:1.9;margin-bottom:8px}
-        .dua-en{font-size:0.82rem;color:var(--text2);font-style:italic;direction:ltr}
-        
-        /* Footer */
-        .footer{text-align:center;padding:24px 16px;font-size:0.78rem;color:var(--text2)}
-        .footer a{color:var(--gold);text-decoration:none}
-        
-        /* Loading */
-        .loading{text-align:center;padding:40px;color:var(--text2)}
-        .spinner{width:32px;height:32px;border:3px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 12px}
-        @keyframes spin{to{transform:rotate(360deg)}}
-        
-        /* Toast */
-        .toast{position:fixed;bottom:1.5rem;right:1.5rem;padding:10px 18px;border-radius:10px;font-size:0.82rem;font-weight:500;color:#fff;z-index:10000;box-shadow:0 8px 24px rgba(0,0,0,0.2);animation:toastIn .3s ease-out,toastOut .3s ease-in 2.4s forwards}
-        .toast-success{background:#059669}.toast-info{background:#3b82f6}
-        @keyframes toastIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-        @keyframes toastOut{from{opacity:1}to{opacity:0;transform:translateY(20px)}}
-        
-        /* Responsive */
-        @media(max-width:600px){
-            .surah-grid{grid-template-columns:1fr}
-            .header h1{font-size:1.4rem}
-            .verse-ar{font-size:1.35rem}
-            .tabs .tab{font-size:0.72rem;padding:10px 4px}
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آية اليوم | Daily Ayah</title>
+<meta name="description" content="آية واحدة كل يوم بالرسم العثماني مع ترجمة معناها بالإنجليزية، ومعها سور القرآن كلها للقراءة.">
+<meta name="theme-color" content="#17405a">
+<link rel="icon" type="image/svg+xml" href="about/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Alexandria'; font-weight: 400; font-display: swap; src: url('about/fonts/alexandria-arabic-400.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Alexandria'; font-weight: 600; font-display: swap; src: url('about/fonts/alexandria-arabic-600.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Alexandria'; font-weight: 400; font-display: swap; src: url('about/fonts/alexandria-latin-400.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+@font-face { font-family: 'Alexandria'; font-weight: 600; font-display: swap; src: url('about/fonts/alexandria-latin-600.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+:root {
+  --paper: #f3f6f8; --raised: #ffffff; --deep: #e6edf1; --ink: #14262f; --soft: #4f6470; --line: #d5dfe5; --edge: #9fb2bd;
+  --blue: #17405a; --on: #ffffff; --panel: #17405a; --cream: #fff9ec; --mist: #c3d5e0; --star: #f4c55d; --on-star: #14262f;
+  --ui: 'Alexandria', system-ui, sans-serif; --quran: 'Amiri Quran', 'Amiri', serif; --naskh: 'Amiri', serif;
+  --margin: clamp(18px, 4vw, 40px); --bar: 64px;
+}
+html[data-theme='dark'] {
+  --paper: #0e1a22; --raised: #15252f; --deep: #0a141a; --ink: #e6edf1; --soft: #a3b4be; --line: #243844; --edge: #47616f;
+  --blue: #9cc8e0; --on: #0e1a22; --panel: #123247; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--paper); }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.7 var(--ui); }
+html[lang='ar'] body { line-height: 1.9; }
+h1, h2, p, dl, dd { margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: .3em; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+[hidden] { display: none !important; }
+svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.wrap { width: min(1120px, 100% - 2 * var(--margin)); margin-inline: auto; }
 
-        /* Bismillah */
-        .bismillah{font-family:'Amiri Quran','Amiri',serif;font-size:1.6rem;text-align:center;color:var(--gold);margin-bottom:20px;padding:12px}
-    </style>
+/* the top of the page */
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 8px 32px; min-height: 76px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 600; font-size: 1.0625rem; line-height: 1.3; text-decoration: none; }
+.brand img { display: block; width: 44px; height: 44px; }
+.tabs { display: flex; gap: 28px; }
+.tabs button, .tools button, .tools a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--soft); font-size: .9375rem; text-decoration: none; white-space: nowrap; }
+.tabs button[aria-current='page'] { color: var(--blue); font-weight: 600; box-shadow: inset 0 -2px 0 var(--blue); }
+.tools { display: flex; align-items: center; gap: 22px; }
+.tools svg { width: 21px; height: 21px; }
+
+/* the verse of the day has the whole width of the page */
+.verse { background: var(--panel); color: var(--cream); }
+.verse .wrap { display: grid; align-content: space-between; gap: 40px; min-height: min(620px, 100svh - 78px); padding-block: 32px 40px; }
+.verse :focus-visible { outline-color: var(--star); }
+.verse-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; }
+.verse h1 { font-weight: 600; font-size: 1.375rem; line-height: 1.5; color: var(--star); }
+.verse-top p { color: var(--mist); font-size: .9375rem; }
+.verse-body { display: grid; gap: 20px; justify-items: center; text-align: center; }
+.verse .ar { max-width: 24em; font-family: var(--quran); font-size: clamp(1.75rem, 1.1rem + 2.6vw, 2.875rem); line-height: 2.2; overflow-wrap: anywhere; }
+.verse .ar.long { max-width: 34em; font-size: clamp(1.375rem, 1.1rem + 1.1vw, 1.875rem); }
+.verse .ar.whole { max-width: 44em; font-size: clamp(1.1875rem, 1.05rem + .5vw, 1.4375rem); }
+.verse .en { max-width: 44em; color: var(--mist); font-size: 1.0625rem; line-height: 1.75; }
+.verse .ref { font-weight: 600; }
+.verse .note { color: var(--mist); font-size: .9375rem; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; }
+.actions button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 2px; border: 0; background: none; color: var(--cream); font-size: .9375rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; }
+.actions .main { padding: 8px 24px; border-radius: 6px; background: var(--star); color: var(--on-star); font-weight: 600; text-decoration: none; }
+.actions button:active { opacity: .8; }
+
+/* the supplication of the day */
+.dua { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 12px 56px; padding-block: 48px 64px; }
+.dua h2 { font-weight: 600; font-size: 1.375rem; line-height: 1.5; }
+.dua .ar { font-family: var(--naskh); font-size: 1.5rem; line-height: 2.1; }
+.dua .en { margin-top: 8px; color: var(--soft); text-align: start; }
+.dua .src { margin-top: 8px; color: var(--soft); font-size: .875rem; }
+
+/* the surahs */
+.page { display: none; }
+.page.active { display: block; }
+.plain { padding-block: 44px 72px; }
+.plain h1 { font-weight: 600; font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.5rem); line-height: 1.4; }
+.lead { margin-top: 8px; max-width: 46em; color: var(--soft); }
+.find { position: relative; max-width: 520px; margin-top: 24px; }
+.find svg { position: absolute; inset-inline-start: 14px; top: 15px; width: 20px; height: 20px; color: var(--soft); pointer-events: none; }
+.find input { width: 100%; min-height: 50px; padding: 8px 14px; padding-inline-start: 44px; border: 1px solid var(--edge); border-radius: 6px; background: var(--raised); }
+.find input::placeholder { color: var(--soft); opacity: 1; }
+.surahs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 0 44px; margin-top: 28px; border-top: 1px solid var(--edge); }
+.surahs button { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto; align-items: center; gap: 2px 10px; min-height: 76px; padding: 10px 4px; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: start; }
+.surahs .n { color: var(--soft); font-size: .9375rem; }
+.surahs .t { display: grid; justify-items: start; line-height: 1.55; }
+.surahs .t b { font-weight: 600; font-size: 1.0625rem; }
+.surahs .t span, .surahs .m { color: var(--soft); font-size: .8125rem; }
+.surahs .m { text-align: end; line-height: 1.6; }
+.none { padding-block: 32px; color: var(--soft); }
+.back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 8px; padding: 0; border: 0; background: none; color: var(--blue); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
+.basmala { margin-top: 24px; font-family: var(--quran); font-size: 1.75rem; line-height: 2.2; text-align: center; }
+.ayahs { margin-top: 16px; border-top: 1px solid var(--edge); }
+.ayah { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: 0 12px; padding-block: 20px; border-bottom: 1px solid var(--line); }
+.ayah button { justify-self: start; align-self: start; min-width: 44px; min-height: 44px; margin-top: 8px; padding: 0; border: 1px solid var(--edge); border-radius: 4px; background: none; font-size: .875rem; }
+.ayah .ar { font-family: var(--quran); font-size: 1.5625rem; line-height: 2.3; overflow-wrap: anywhere; }
+.ayah .en { margin-top: 6px; max-width: 50em; margin-right: auto; color: var(--soft); text-align: start; }
+
+/* the sources */
+.texts { margin-top: 24px; border-top: 1px solid var(--edge); }
+.texts div { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 4px 24px; padding-block: 16px; border-bottom: 1px solid var(--line); }
+.texts dt { font-weight: 600; }
+.texts dd { max-width: 46em; color: var(--soft); }
+.plain h2 { margin-top: 44px; font-weight: 600; font-size: 1.25rem; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 8px; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.toast { position: fixed; inset-block-end: 28px; inset-inline: 0; z-index: 30; width: fit-content; max-width: calc(100% - 32px); margin-inline: auto; padding: 10px 20px; border-radius: 6px; background: var(--ink); color: var(--paper); font-size: .9375rem; }
+@media (hover: hover) and (pointer: fine) {
+  .tabs button:hover, .tools button:hover, .tools a:hover { color: var(--blue); }
+  .surahs button:hover { background: var(--deep); }
+}
+@media (max-width: 720px) {
+  body { padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom)); }
+  .top .wrap { min-height: 64px; gap: 8px 14px; }
+  .brand { font-size: .9375rem; gap: 10px; }
+  .brand img { width: 38px; height: 38px; }
+  .tools { gap: 16px; }
+  .tools button, .tools a { font-size: .875rem; }
+  .tabs { position: fixed; inset-block-end: 0; inset-inline: 0; z-index: 20; gap: 0; padding-bottom: env(safe-area-inset-bottom); background: var(--raised); border-top: 1px solid var(--line); }
+  .tabs button { flex: 1; min-height: var(--bar); }
+  .tabs button[aria-current='page'] { box-shadow: inset 0 2px 0 var(--blue); }
+  .verse .wrap { min-height: calc(100svh - 64px - var(--bar)); padding-block: 24px 28px; gap: 28px; }
+  .actions .main { flex: 1 1 100%; }
+  .dua, .texts div { grid-template-columns: minmax(0, 1fr); }
+  .dua { padding-block: 36px 44px; }
+  .ayah { grid-template-columns: minmax(0, 1fr); }
+  .toast { inset-block-end: calc(var(--bar) + 20px); }
+}
+</style>
+<meta property="og:image" content="https://siteq8.github.io/daily-ayah/about/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="about/guide.css">
 </head>
 <body>
-    <div class="container">
-        <!-- Header -->
-        <div class="header">
-            <h1>📖 آية اليوم</h1>
-            <div class="header-sub">القرآن الكريم كاملاً — 114 سورة — 6236 آية</div>
-            <div class="header-row">
-                <div class="header-date" id="date-display"></div>
-                <div class="header-btns">
-                    <button class="hbtn" id="lang-btn" onclick="toggleLang()">English</button>
-                    <button class="hbtn" id="dark-btn" onclick="toggleDark()">🌙</button>
-                </div>
-            </div>
-        </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4 4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.500 14.500A8 8 0 1 1 9.500 4.500a6.500 6.500 0 0 0 10 10z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400l1.400-1.400M17 7l1.400-1.400"/></symbol>
+</defs></svg>
 
-        <!-- Tabs -->
-        <div class="tabs">
-            <button class="tab active" data-tab="daily" onclick="switchTab('daily')">📖 آية اليوم</button>
-            <button class="tab" data-tab="browse" onclick="switchTab('browse')">📚 تصفح السور</button>
-            <button class="tab" data-tab="about" onclick="switchTab('about')">ℹ️ المصادر</button>
-        </div>
-
-        <!-- Daily Ayah Tab -->
-        <div class="tab-content active" id="tab-daily">
-            <div class="stats">
-                <div class="stat"><div class="stat-num">114</div><div class="stat-label" data-ar="سورة" data-en="Surahs">سورة</div></div>
-                <div class="stat"><div class="stat-num">6236</div><div class="stat-label" data-ar="آية" data-en="Ayahs">آية</div></div>
-                <div class="stat"><div class="stat-num" id="visit-count">0</div><div class="stat-label" data-ar="زيارة" data-en="Visits">زيارة</div></div>
-            </div>
-
-            <div class="card" id="ayah-card">
-                <div style="text-align:center">
-                    <span class="verse-badge" data-ar="📖 آية اليوم" data-en="📖 Daily Ayah">📖 آية اليوم</span>
-                </div>
-                <div class="surah-name" id="surah-name"></div>
-                <div class="surah-ref" id="surah-ref"></div>
-                <div class="verse-ar" id="verse-ar"></div>
-                <div class="verse-divider"></div>
-                <div class="verse-en" id="verse-en"></div>
-                <div class="source-badge">
-                    المصدر: الخط العثماني — الترجمة: صحيح إنترناشيونال |
-                    <a href="https://quran.com" target="_blank">quran.com</a>
-                </div>
-            </div>
-
-            <div class="actions">
-                <button class="abtn abtn-gold" onclick="loadRandomAyah()">🔄 <span data-ar="آية أخرى" data-en="Random Ayah">آية أخرى</span></button>
-                <button class="abtn" onclick="copyAyah()">📋 <span data-ar="نسخ" data-en="Copy">نسخ</span></button>
-                <button class="abtn" onclick="shareAyah()">📤 <span data-ar="مشاركة" data-en="Share">مشاركة</span></button>
-            </div>
-
-            <div class="dua-card">
-                <div class="dua-title" data-ar="💡 الدعاء اليومي" data-en="💡 Daily Dua">💡 الدعاء اليومي</div>
-                <div class="dua-ar" id="dua-ar"></div>
-                <div class="dua-en" id="dua-en"></div>
-            </div>
-        </div>
-
-        <!-- Browse Tab -->
-        <div class="tab-content" id="tab-browse">
-            <div id="browse-list">
-                <input type="text" class="search-box" id="surah-search" placeholder="🔍 ابحث عن سورة..." oninput="filterSurahs()">
-                <div class="surah-grid" id="surah-grid"></div>
-            </div>
-            <div id="browse-viewer" style="display:none">
-                <div class="viewer-header">
-                    <button class="viewer-back" onclick="closeSurah()">← <span data-ar="رجوع" data-en="Back">رجوع</span></button>
-                    <div>
-                        <div class="viewer-title" id="viewer-title"></div>
-                        <div class="viewer-meta" id="viewer-meta"></div>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="bismillah" id="viewer-bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
-                    <div class="ayah-list" id="ayah-list">
-                        <div class="loading"><div class="spinner"></div><span data-ar="جاري تحميل الآيات..." data-en="Loading ayahs...">جاري تحميل الآيات...</span></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- About/Sources Tab -->
-        <div class="tab-content" id="tab-about">
-            <div class="card">
-                <h3 style="color:var(--gold);margin-bottom:12px" data-ar="📋 مصادر النص القرآني" data-en="📋 Quran Text Sources">📋 مصادر النص القرآني</h3>
-                <div style="line-height:2;font-size:0.9rem">
-                    <p data-ar="<strong>النص العربي:</strong> الخط العثماني (Uthmani Script) — المصحف الشريف المطبوع بمجمع الملك فهد لطباعة المصحف الشريف بالمدينة المنورة." data-en="<strong>Arabic Text:</strong> Uthmani Script — The Holy Quran as printed by the King Fahd Complex for the Printing of the Holy Quran in Madinah."><strong>النص العربي:</strong> الخط العثماني (Uthmani Script) — المصحف الشريف المطبوع بمجمع الملك فهد لطباعة المصحف الشريف بالمدينة المنورة.</p>
-                    <br>
-                    <p data-ar="<strong>الترجمة الإنجليزية:</strong> صحيح إنترناشيونال (Saheeh International) — ترجمة معتمدة ومراجعة من قبل علماء متخصصين." data-en="<strong>English Translation:</strong> Saheeh International — An authenticated translation reviewed by qualified scholars."><strong>الترجمة الإنجليزية:</strong> صحيح إنترناشيونال (Saheeh International) — ترجمة معتمدة ومراجعة من قبل علماء متخصصين.</p>
-                    <br>
-                    <p data-ar="<strong>مصدر البيانات:</strong> واجهة برمجة تطبيقات القرآن الكريم (AlQuran Cloud API) — مصدر موثوق ومفتوح المصدر يوفر النص القرآني بالخط العثماني." data-en="<strong>Data Source:</strong> AlQuran Cloud API — A trusted open-source API providing the Quran in Uthmani script."><strong>مصدر البيانات:</strong> واجهة برمجة تطبيقات القرآن الكريم (AlQuran Cloud API) — مصدر موثوق ومفتوح المصدر يوفر النص القرآني بالخط العثماني.</p>
-                    <br>
-                    <p style="font-size:0.82rem;color:var(--text2)" data-ar="ملاحظة: جميع النصوص القرآنية في هذا التطبيق مأخوذة من مصادر موثوقة ومعتمدة. الترجمة هي تفسير للمعاني وليست بديلاً عن النص العربي الأصلي." data-en="Note: All Quran texts in this app are sourced from authenticated and trusted sources. The translation is an interpretation of meanings and is not a substitute for the original Arabic text.">ملاحظة: جميع النصوص القرآنية في هذا التطبيق مأخوذة من مصادر موثوقة ومعتمدة. الترجمة هي تفسير للمعاني وليست بديلاً عن النص العربي الأصلي.</p>
-                </div>
-            </div>
-            <div class="card">
-                <h3 style="color:var(--gold);margin-bottom:12px" data-ar="🔗 روابط مرجعية" data-en="🔗 Reference Links">🔗 روابط مرجعية</h3>
-                <div style="line-height:2.2;font-size:0.88rem">
-                    <p>• <a href="https://quran.com" target="_blank" style="color:var(--gold)">Quran.com</a> — <span data-ar="منصة القرآن الكريم الرقمية" data-en="Digital Quran Platform">منصة القرآن الكريم الرقمية</span></p>
-                    <p>• <a href="https://alquran.cloud" target="_blank" style="color:var(--gold)">AlQuran.cloud</a> — <span data-ar="واجهة برمجة القرآن الكريم المفتوحة" data-en="Open Quran API">واجهة برمجة القرآن الكريم المفتوحة</span></p>
-                    <p>• <a href="https://quranenc.com" target="_blank" style="color:var(--gold)">QuranEnc.com</a> — <span data-ar="موسوعة تفاسير القرآن الكريم" data-en="Quran Encyclopaedia of Translations">موسوعة تفاسير القرآن الكريم</span></p>
-                    <p>• <a href="https://tanzil.net" target="_blank" style="color:var(--gold)">Tanzil.net</a> — <span data-ar="مشروع نص القرآن الكريم" data-en="Quran Text Project">مشروع نص القرآن الكريم</span></p>
-                </div>
-            </div>
-            <div class="card">
-                <h3 style="color:var(--gold);margin-bottom:12px" data-ar="⚙️ معلومات التطبيق" data-en="⚙️ App Info">⚙️ معلومات التطبيق</h3>
-                <div style="line-height:2;font-size:0.88rem">
-                    <p data-ar="الإصدار: 2.0.0" data-en="Version: 2.0.0">الإصدار: 2.0.0</p>
-                    <p data-ar="المطور: Ali AlEnezi (@SiteQ8)" data-en="Developer: Ali AlEnezi (@SiteQ8)">المطور: Ali AlEnezi (@SiteQ8)</p>
-                    <p data-ar="الترخيص: MIT — مفتوح المصدر" data-en="License: MIT — Open Source">الترخيص: MIT — مفتوح المصدر</p>
-                    <p>GitHub: <a href="https://github.com/SiteQ8/daily-ayah" target="_blank" style="color:var(--gold)">SiteQ8/daily-ayah</a></p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Footer -->
-        <div class="footer">
-            <p>✨ آية اليوم — القرآن الكريم كاملاً ✨</p>
-            <p><a href="https://github.com/SiteQ8" target="_blank">@SiteQ8</a> | Ali AlEnezi 🇰🇼</p>
-            <p style="margin-top:6px;font-size:0.7rem;opacity:0.6">النص العربي: الخط العثماني | الترجمة: صحيح إنترناشيونال | المصدر: api.alquran.cloud</p>
-        </div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="about/mark.svg" width="44" height="44" alt=""><span data-ar="آية اليوم" data-en="Daily Ayah">آية اليوم</span></a>
+    <nav class="tabs" id="tabs" aria-label="أقسام الصفحة">
+      <button type="button" data-tab="daily" aria-current="page" data-ar="الآية" data-en="Verse">الآية</button>
+      <button type="button" data-tab="browse" data-ar="السور" data-en="Surahs">السور</button>
+      <button type="button" data-tab="about" data-ar="المصادر" data-en="Sources">المصادر</button>
+    </nav>
+    <div class="tools">
+      <a class="sq-l" href="about/"><span data-l="ar" lang="ar">عن الصفحة</span><span data-l="en" lang="en">About</span></a>
+      <button type="button" class="sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
+      <button type="button" id="lang-btn" lang="en">English</button>
+      <button type="button" id="dark-btn" aria-label="الوضع الداكن"><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
     </div>
+  </div>
+</header>
+
+<main>
+  <div class="page active" id="tab-daily">
+    <section class="verse" id="verse">
+      <div class="wrap">
+        <div class="verse-top"><h1 data-ar="آية اليوم" data-en="Verse of the day" id="verse-h">آية اليوم</h1><p id="date-display"></p></div>
+        <div class="verse-body" aria-live="polite">
+          <p class="ar" id="verse-ar" lang="ar" dir="rtl"></p>
+          <p class="en" id="verse-en" lang="en" dir="ltr"></p>
+          <p class="ref" id="surah-ref"></p>
+          <p class="note" id="verse-note" hidden></p>
+        </div>
+        <div class="actions" id="actions">
+          <button type="button" class="main" id="random-btn" data-ar="آية أخرى" data-en="Another verse">آية أخرى</button>
+          <button type="button" id="copy-btn" data-ar="نسخ الآية" data-en="Copy it">نسخ الآية</button>
+          <button type="button" id="share-btn" data-ar="مشاركة" data-en="Share it">مشاركة</button>
+          <button type="button" id="read-btn" data-ar="قراءة السورة" data-en="Read the surah">قراءة السورة</button>
+        </div>
+      </div>
+    </section>
+    <section class="dua wrap" id="dua">
+      <h2 data-ar="دعاء اليوم" data-en="Supplication of the day">دعاء اليوم</h2>
+      <div>
+        <p class="ar" id="dua-ar" lang="ar" dir="rtl"></p>
+        <p class="en" id="dua-en" lang="en" dir="ltr"></p>
+        <p class="src" id="dua-src" lang="ar" dir="rtl"></p>
+      </div>
+    </section>
+  </div>
+
+  <div class="page" id="tab-browse">
+    <section class="plain wrap" id="browse-list">
+      <h1 data-ar="سور القرآن" data-en="The surahs of the Quran">سور القرآن</h1>
+      <div class="find">
+        <svg aria-hidden="true"><use href="#i-find"/></svg>
+        <input type="search" id="surah-search" autocomplete="off" placeholder="ابحث باسم السورة أو رقمها" aria-label="البحث عن سورة">
+      </div>
+      <div class="surahs" id="surah-grid"></div>
+    </section>
+    <section class="plain wrap" id="browse-viewer" hidden>
+      <button type="button" class="back" id="back-btn" data-ar="كل السور" data-en="All the surahs">كل السور</button>
+      <h1 id="viewer-title"></h1>
+      <p class="lead" id="viewer-meta"></p>
+      <p class="basmala" id="viewer-bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+      <div class="ayahs" id="ayah-list" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <div class="page" id="tab-about">
+    <section class="plain wrap">
+      <h1 data-ar="المصادر" data-en="Sources">المصادر</h1>
+      <dl class="texts">
+        <div><dt data-ar="النص العربي" data-en="The Arabic text">النص العربي</dt><dd data-ar="نسخة quran-uthmani بالرسم العثماني، تقرؤها الصفحة من خدمة AlQuran Cloud عند فتحها ولا يكتب منها شيء باليد." data-en="The quran-uthmani edition, in the Uthmani script, read from the AlQuran Cloud service when the page opens. None of it is typed by hand.">نسخة quran-uthmani بالرسم العثماني، تقرؤها الصفحة من خدمة AlQuran Cloud عند فتحها ولا يكتب منها شيء باليد.</dd></div>
+        <div><dt data-ar="الترجمة الإنجليزية" data-en="The English translation">الترجمة الإنجليزية</dt><dd data-ar="ترجمة Saheeh International من الخدمة نفسها، وهي تقرب المعنى ولا تقوم مقام النص العربي." data-en="Saheeh International, from the same service. It conveys the meaning and does not replace the Arabic.">ترجمة Saheeh International من الخدمة نفسها، وهي تقرب المعنى ولا تقوم مقام النص العربي.</dd></div>
+        <div><dt data-ar="السور" data-en="The surahs">السور</dt><dd data-ar="أسماء السور وأعداد آياتها محفوظة في الصفحة، ومجموعها 6236 آية في 114 سورة." data-en="Their names and lengths are kept in the page: 6,236 verses in 114 surahs.">أسماء السور وأعداد آياتها محفوظة في الصفحة، ومجموعها 6236 آية في 114 سورة.</dd></div>
+        <div><dt data-ar="دعاء اليوم" data-en="Supplication of the day">دعاء اليوم</dt><dd data-ar="عشرة أدعية من القرآن والحديث، وتحت كل دعاء مصدره." data-en="Ten supplications from the Quran and the hadith, with the source under each one.">عشرة أدعية من القرآن والحديث، وتحت كل دعاء مصدره.</dd></div>
+      </dl>
+      <h2 data-ar="للتحقق والاستزادة" data-en="To check a verse or read more">للتحقق والاستزادة</h2>
+      <p class="links"><a href="https://quran.com" dir="ltr">quran.com</a> <a href="https://tanzil.net" dir="ltr">tanzil.net</a> <a href="https://quranenc.com" dir="ltr">quranenc.com</a> <a href="https://alquran.cloud" dir="ltr">alquran.cloud</a></p>
+    </section>
+  </div>
+</main>
 
 <script>
-// ══════════════════════════════════════════════════════════════════════════
-// Complete Quran Surah Metadata: 114 Surahs
-// Source: King Fahd Complex for Printing the Holy Quran
-// ══════════════════════════════════════════════════════════════════════════
+// The surahs: number, name, English name, meaning, number of verses and where it was revealed.
 const SURAHS = [
 {n:1,ar:"الفاتحة",en:"Al-Fatihah",mean:"The Opening",ayahs:7,type:"Meccan"},
 {n:2,ar:"البقرة",en:"Al-Baqarah",mean:"The Cow",ayahs:286,type:"Medinan"},
@@ -374,11 +342,10 @@ const SURAHS = [
 {n:114,ar:"الناس",en:"An-Nas",mean:"Mankind",ayahs:6,type:"Meccan"}
 ];
 
-// Total ayah count for validation: must equal 6236
-const TOTAL_AYAHS = SURAHS.reduce((s, r) => s + r.ayahs, 0);
-console.assert(TOTAL_AYAHS === 6236, 'Ayah count mismatch! Got ' + TOTAL_AYAHS);
+// the whole Quran is 6236 verses, and the table above must add up to it
+const TOTAL_AYAHS = SURAHS.reduce((sum, s) => sum + s.ayahs, 0);
+console.assert(TOTAL_AYAHS === 6236, 'the table of surahs adds up to ' + TOTAL_AYAHS);
 
-// Duas from authentic sources (Quran & Hadith)
 const DUAS = [
     {ar:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",en:"Our Lord, give us in this world good and in the Hereafter good and protect us from the punishment of the Fire.",src:"البقرة 2:201"},
     {ar:"رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي",en:"My Lord, expand for me my breast and ease for me my task.",src:"طه 20:25-26"},
@@ -392,256 +359,260 @@ const DUAS = [
     {ar:"رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي",en:"My Lord, make me an establisher of prayer, and from my descendants.",src:"إبراهيم 14:40"}
 ];
 
-// ══════════════════════════════════════════════════════════════════════════
-// API Integration: AlQuran Cloud (Uthmani + Sahih International)
-// ══════════════════════════════════════════════════════════════════════════
+// ---------- the text, from AlQuran Cloud ----------
 const API_BASE = 'https://api.alquran.cloud/v1';
+const EDITIONS = 'editions/quran-uthmani,en.sahih';
 
 async function fetchAyah(surah, ayah) {
     try {
-        const res = await fetch(`${API_BASE}/ayah/${surah}:${ayah}/editions/quran-uthmani,en.sahih`);
-        if (!res.ok) throw new Error('API error');
+        const res = await fetch(`${API_BASE}/ayah/${surah}:${ayah}/${EDITIONS}`);
+        if (!res.ok) throw new Error('answer ' + res.status);
         const data = await res.json();
-        if (data.code !== 200 || !data.data || data.data.length < 2) throw new Error('Invalid data');
-        return {
-            ar: data.data[0].text,
-            en: data.data[1].text,
-            surah: data.data[0].surah.number,
-            ayah: data.data[0].numberInSurah,
-            surahNameAr: data.data[0].surah.name,
-            surahNameEn: data.data[0].surah.englishName,
-            juz: data.data[0].juz,
-            page: data.data[0].page
-        };
+        if (data.code !== 200 || !data.data || data.data.length < 2) throw new Error('no text in the answer');
+        return { ar: data.data[0].text, en: data.data[1].text, surah: data.data[0].surah.number, ayah: data.data[0].numberInSurah };
     } catch (e) {
-        console.warn('API fetch failed, using fallback:', e);
+        console.warn('The verse could not be read:', e);
         return null;
     }
 }
 
-async function fetchSurah(surahNum) {
+async function fetchSurah(number) {
     try {
-        const res = await fetch(`${API_BASE}/surah/${surahNum}/editions/quran-uthmani,en.sahih`);
-        if (!res.ok) throw new Error('API error');
+        const res = await fetch(`${API_BASE}/surah/${number}/${EDITIONS}`);
+        if (!res.ok) throw new Error('answer ' + res.status);
         const data = await res.json();
-        if (data.code !== 200) throw new Error('Invalid data');
-        return {
-            ar: data.data[0].ayahs.map(a => ({num: a.numberInSurah, text: a.text})),
-            en: data.data[1].ayahs.map(a => ({num: a.numberInSurah, text: a.text}))
-        };
-    } catch(e) {
-        console.warn('Surah fetch failed:', e);
+        if (data.code !== 200) throw new Error('no text in the answer');
+        const list = edition => edition.ayahs.map(a => ({ num: a.numberInSurah, text: a.text }));
+        return { ar: list(data.data[0]), en: list(data.data[1]) };
+    } catch (e) {
+        console.warn('The surah could not be read:', e);
         return null;
     }
 }
 
-// ══════════════════════════════════════════════════════════════════════════
-// App State & Logic
-// ══════════════════════════════════════════════════════════════════════════
+// ---------- the page ----------
+const $ = id => document.getElementById(id);
+const read = key => { try { return localStorage.getItem(key); } catch (e) { return null; } };
+const write = (key, value) => { try { localStorage.setItem(key, value); } catch (e) { /* storage is off */ } };
+
 let lang = 'ar';
 let currentAyah = null;
+let openedSurah = 0;
+const say = (ar, en) => lang === 'ar' ? ar : en;
+const surahOf = n => SURAHS.find(s => s.n === n);
 
+function verses(n) {
+    if (lang === 'en') return n + ' verses';
+    const r = n % 100;
+    return n + (r >= 3 && r <= 10 ? ' آيات' : ' آية');
+}
+const revealed = s => s.type === 'Meccan' ? say('مكية', 'Meccan') : say('مدنية', 'Medinan');
+const reference = d => say(`سورة ${surahOf(d.surah).ar}، الآية ${d.ayah}`, `${surahOf(d.surah).en}, verse ${d.ayah}`);
+
+function displayAyah(data) {
+    currentAyah = data;
+    const box = $('verse-ar');
+    box.textContent = data.ar;
+    box.className = 'ar' + (data.ar.length > 700 ? ' whole' : data.ar.length > 230 ? ' long' : '');
+    $('verse-en').textContent = data.en;
+    $('surah-ref').textContent = reference(data);
+    $('verse-note').hidden = !data.kept;
+    $('verse-note').textContent = data.kept ? say('تعذر الوصول إلى خدمة النص، فهذه آية محفوظة في الصفحة، وتعود آية اليوم مع عودة الاتصال.', 'The text service could not be reached, so this is a verse kept in the page. The verse of the day returns with the connection.') : '';
+}
+
+function waiting() {
+    $('verse-ar').className = 'ar long';
+    $('verse-ar').textContent = '';
+    $('verse-en').textContent = '';
+    $('surah-ref').textContent = say('تحضر الآية الآن', 'Fetching the verse');
+    $('verse-note').hidden = true;
+}
+
+// one verse a day, in the order of the Quran, from the first day of 2024
+function getDailyAyahIndex() {
+    return Math.floor((new Date() - new Date(2024, 0, 1)) / 86400000) % TOTAL_AYAHS;
+}
+
+function ayahIndexToRef(index) {
+    for (const s of SURAHS) {
+        if (index < s.ayahs) return { surah: s.n, ayah: index + 1 };
+        index -= s.ayahs;
+    }
+    return { surah: 1, ayah: 1 };
+}
+
+async function loadDailyAyah() {
+    const ref = ayahIndexToRef(getDailyAyahIndex());
+    waiting();
+    displayAyah(await fetchAyah(ref.surah, ref.ayah) || { surah: 1, ayah: 1, kept: true, ar: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ', en: 'In the name of Allah, the Entirely Merciful, the Especially Merciful.' });
+}
+
+async function show(surah, ayah) {
+    const before = currentAyah;
+    waiting();
+    const data = await fetchAyah(surah, ayah);
+    if (data) displayAyah(data);
+    else {
+        if (before) displayAyah(before);
+        showToast(say('تعذر الوصول إلى خدمة النص، فتحقق من اتصالك', 'The text service could not be reached. Check your connection.'));
+    }
+}
+
+function loadRandomAyah() {
+    const r = ayahIndexToRef(Math.floor(Math.random() * TOTAL_AYAHS));
+    return show(r.surah, r.ayah);
+}
+
+const plainText = d => `${d.ar}\n\n${d.en}\n\n${reference(d)}`;
+
+function copyAyah() {
+    if (!currentAyah) return;
+    navigator.clipboard.writeText(plainText(currentAyah)).then(() => showToast(say('الآية في الحافظة', 'Copied')), () => showToast(say('المتصفح لم يسمح بالنسخ', 'The browser did not allow copying')));
+}
+
+function shareAyah() {
+    if (!currentAyah) return;
+    if (navigator.share) navigator.share({ title: say('آية اليوم', 'Daily Ayah'), text: plainText(currentAyah) }).catch(() => {});
+    else copyAyah();
+}
+
+// ---------- the surahs ----------
+const plain = s => s.toLowerCase().replace(/[\u0622\u0623\u0625]/g, '\u0627').replace(/\u0629/g, '\u0647').replace(/['\u2019-]/g, '');
+
+function renderSurahGrid() {
+    const q = plain($('surah-search').value.trim());
+    const found = SURAHS.filter(s => !q || String(s.n) === q || plain(s.ar).includes(q) || plain(s.en).includes(q) || plain(s.mean).includes(q));
+    $('surah-grid').innerHTML = found.length ? found.map(s => `<button type="button" data-surah="${s.n}"><span class="n">${s.n}</span><span class="t"><b lang="ar">${s.ar}</b><span lang="en" dir="ltr">${s.en}, ${s.mean}</span></span><span class="m">${verses(s.ayahs)}<br>${revealed(s)}</span></button>`).join('') : `<p class="none">${say('لا سورة بهذا الاسم.', 'No surah has this name.')}</p>`;
+}
+
+function nameSurah(s) {
+    $('viewer-title').textContent = say('سورة ' + s.ar, s.en);
+    $('viewer-meta').textContent = say(`${verses(s.ayahs)}، ${revealed(s)}`, `${s.mean}, ${verses(s.ayahs)}, ${revealed(s)}`);
+}
+
+async function openSurah(number) {
+    const s = surahOf(number);
+    openedSurah = number;
+    switchTab('browse');
+    $('browse-list').hidden = true;
+    $('browse-viewer').hidden = false;
+    nameSurah(s);
+    // al-Tawbah opens without it, and in al-Fatihah it is the first verse
+    $('viewer-bismillah').hidden = number === 9 || number === 1;
+    $('ayah-list').innerHTML = `<p class="none">${say('تحضر السورة الآن', 'Fetching the surah')}</p>`;
+    const data = await fetchSurah(number);
+    if (openedSurah !== number) return;
+    $('ayah-list').innerHTML = data
+        ? data.ar.map((a, i) => `<article class="ayah"><button type="button" data-ayah="${a.num}" aria-label="${say('اعرض الآية ' + a.num + ' وحدها', 'Show verse ' + a.num + ' alone')}">${a.num}</button><div><p class="ar" lang="ar" dir="rtl">${a.text}</p><p class="en" lang="en" dir="ltr">${data.en[i] ? data.en[i].text : ''}</p></div></article>`).join('')
+        : `<p class="none">${say('تعذر الوصول إلى خدمة النص، فتحقق من اتصالك ثم افتح السورة من جديد.', 'The text service could not be reached. Check your connection and open the surah again.')}</p>`;
+}
+
+function closeSurah() {
+    openedSurah = 0;
+    $('browse-list').hidden = false;
+    $('browse-viewer').hidden = true;
+}
+
+// ---------- the frame ----------
 function switchTab(name) {
-    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    document.getElementById('tab-' + name).classList.add('active');
-    document.querySelector(`.tab[data-tab="${name}"]`).classList.add('active');
+    document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+    document.querySelectorAll('#tabs button').forEach(b => b.dataset.tab === name ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+    window.scrollTo({ top: 0 });
+}
+
+function setTheme(dark) {
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : '');
+    $('dark-btn').querySelector('use').setAttribute('href', dark ? '#i-sun' : '#i-moon');
+    $('dark-btn').setAttribute('aria-label', dark ? say('الوضع الفاتح', 'Light mode') : say('الوضع الداكن', 'Dark mode'));
+}
+const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
+
+function updateDate() {
+    const how = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    $('date-display').textContent = new Date().toLocaleDateString(say('ar-KW-u-ca-gregory-nu-latn', 'en-GB'), how);
+}
+
+function loadDua() {
+    const dua = DUAS[getDailyAyahIndex() % DUAS.length];
+    $('dua-ar').textContent = dua.ar;
+    $('dua-en').textContent = dua.en;
+    $('dua-src').textContent = dua.src.replace(' - ', '، ');
 }
 
 function toggleLang() {
     lang = lang === 'ar' ? 'en' : 'ar';
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.getElementById('lang-btn').textContent = lang === 'ar' ? 'English' : 'العربية';
-    // Update all bilingual elements
-    document.querySelectorAll('[data-ar][data-en]').forEach(el => {
-        const val = el.getAttribute('data-' + lang);
-        if (val) el.innerHTML = val;
-    });
+    $('lang-btn').textContent = say('English', 'العربية');
+    $('lang-btn').lang = say('en', 'ar');
+    $('surah-search').placeholder = say('ابحث باسم السورة أو رقمها', 'Search by the name of a surah or its number');
+    document.querySelectorAll('[data-ar][data-en]').forEach(el => { el.textContent = el.getAttribute('data-' + lang); });
+    setTheme(isDark());
+    updateDate();
+    renderSurahGrid();
+    if (openedSurah) nameSurah(surahOf(openedSurah));
     if (currentAyah) displayAyah(currentAyah);
 }
 
-function toggleDark() {
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    document.documentElement.setAttribute('data-theme', isDark ? '' : 'dark');
-    document.getElementById('dark-btn').textContent = isDark ? '🌙' : '☀️';
-    try { localStorage.setItem('ayah-dark', isDark ? '' : 'dark'); } catch(e) {}
-}
-
-function displayAyah(data) {
-    currentAyah = data;
-    const surah = SURAHS.find(s => s.n === data.surah) || {};
-    document.getElementById('surah-name').textContent = lang === 'ar' ? `سورة ${surah.ar}` : surah.en;
-    document.getElementById('surah-ref').textContent = lang === 'ar'
-        ? `${surah.ar} ${data.surah}:${data.ayah}`
-        : `${surah.en} ${data.surah}:${data.ayah}`;
-    document.getElementById('verse-ar').textContent = data.ar;
-    document.getElementById('verse-en').textContent = data.en;
-}
-
-function getDailyAyahIndex() {
-    // Deterministic daily ayah: cycles through all 6236 ayahs
-    const today = new Date();
-    const start = new Date(2024, 0, 1); // epoch
-    const daysSince = Math.floor((today - start) / 86400000);
-    return daysSince % TOTAL_AYAHS;
-}
-
-function ayahIndexToRef(index) {
-    // Convert flat index to {surah, ayah}
-    let remaining = index;
-    for (const s of SURAHS) {
-        if (remaining < s.ayahs) return {surah: s.n, ayah: remaining + 1};
-        remaining -= s.ayahs;
-    }
-    return {surah: 1, ayah: 1};
-}
-
-async function loadDailyAyah() {
-    const idx = getDailyAyahIndex();
-    const ref = ayahIndexToRef(idx);
-    const data = await fetchAyah(ref.surah, ref.ayah);
-    if (data) {
-        displayAyah(data);
-    } else {
-        // Fallback
-        displayAyah({surah:1, ayah:1, ar:"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", en:"In the name of Allah, the Entirely Merciful, the Especially Merciful."});
-    }
-}
-
-async function loadRandomAyah() {
-    const surah = SURAHS[Math.floor(Math.random() * SURAHS.length)];
-    const ayah = Math.floor(Math.random() * surah.ayahs) + 1;
-    document.getElementById('verse-ar').innerHTML = '<div class="loading"><div class="spinner"></div></div>';
-    document.getElementById('verse-en').textContent = '';
-    const data = await fetchAyah(surah.n, ayah);
-    if (data) {
-        displayAyah(data);
-        showToast(lang === 'ar' ? 'تم تحميل آية جديدة' : 'New ayah loaded');
-    }
-}
-
-function copyAyah() {
-    if (!currentAyah) return;
-    const text = `${currentAyah.ar}\n\n${currentAyah.en}\n\n— ${SURAHS.find(s=>s.n===currentAyah.surah)?.ar || ''} ${currentAyah.surah}:${currentAyah.ayah}`;
-    navigator.clipboard.writeText(text).then(() => showToast(lang === 'ar' ? 'تم النسخ!' : 'Copied!'));
-}
-
-function shareAyah() {
-    if (!currentAyah) return;
-    const text = `${currentAyah.ar}\n\n${currentAyah.en}\n\n— ${currentAyah.surah}:${currentAyah.ayah}`;
-    if (navigator.share) navigator.share({title: lang === 'ar' ? 'آية اليوم' : 'Daily Ayah', text});
-    else copyAyah();
-}
-
-// ══════════════════════════════════════════════════════════════════════════
-// Surah Browser
-// ══════════════════════════════════════════════════════════════════════════
-function renderSurahGrid() {
-    const grid = document.getElementById('surah-grid');
-    grid.innerHTML = SURAHS.map(s => `
-        <div class="surah-item" onclick="openSurah(${s.n})">
-            <div class="surah-num">${s.n}</div>
-            <div class="surah-info">
-                <div class="surah-info-ar">${s.ar}</div>
-                <div class="surah-info-en">${s.en} — ${s.mean}</div>
-                <div class="surah-info-meta">${s.ayahs} ${lang==='ar'?'آية':'ayahs'} · ${s.type==='Meccan'?(lang==='ar'?'مكية':'Meccan'):(lang==='ar'?'مدنية':'Medinan')}</div>
-            </div>
-        </div>
-    `).join('');
-}
-
-function filterSurahs() {
-    const q = document.getElementById('surah-search').value.toLowerCase();
-    document.querySelectorAll('.surah-item').forEach(el => {
-        const text = el.textContent.toLowerCase();
-        el.style.display = text.includes(q) ? '' : 'none';
-    });
-}
-
-async function openSurah(num) {
-    const surah = SURAHS.find(s => s.n === num);
-    document.getElementById('browse-list').style.display = 'none';
-    document.getElementById('browse-viewer').style.display = 'block';
-    document.getElementById('viewer-title').textContent = `سورة ${surah.ar} — ${surah.en}`;
-    document.getElementById('viewer-meta').textContent = `${surah.ayahs} ${lang==='ar'?'آية':'ayahs'} · ${surah.mean} · ${surah.type==='Meccan'?(lang==='ar'?'مكية':'Meccan'):(lang==='ar'?'مدنية':'Medinan')}`;
-    // Hide Bismillah for At-Tawbah (Surah 9) and Al-Fatihah (already contains it)
-    document.getElementById('viewer-bismillah').style.display = (num === 9 || num === 1) ? 'none' : '';
-    
-    const list = document.getElementById('ayah-list');
-    list.innerHTML = '<div class="loading"><div class="spinner"></div><span>جاري تحميل الآيات...</span></div>';
-    
-    const data = await fetchSurah(num);
-    if (data) {
-        list.innerHTML = data.ar.map((a, i) => `
-            <div class="ayah-item" onclick="selectAyah(${num},${a.num})">
-                <div><span class="ayah-num">${a.num}</span><span class="ayah-text-ar">${a.text}</span></div>
-                <div class="ayah-text-en">${data.en[i]?.text || ''}</div>
-            </div>
-        `).join('');
-    } else {
-        list.innerHTML = '<div class="loading" style="color:var(--red)">تعذر تحميل السورة. تحقق من الاتصال بالإنترنت.</div>';
-    }
-}
-
-function closeSurah() {
-    document.getElementById('browse-list').style.display = '';
-    document.getElementById('browse-viewer').style.display = 'none';
-}
-
-function selectAyah(surah, ayah) {
-    fetchAyah(surah, ayah).then(data => {
-        if (data) {
-            displayAyah(data);
-            switchTab('daily');
-            showToast(lang === 'ar' ? `تم تحميل الآية ${surah}:${ayah}` : `Loaded ${surah}:${ayah}`);
-        }
-    });
-}
-
-// ══════════════════════════════════════════════════════════════════════════
-// Utilities
-// ══════════════════════════════════════════════════════════════════════════
-function showToast(msg) {
+function showToast(message) {
+    document.querySelectorAll('.toast').forEach(t => t.remove());
     const t = document.createElement('div');
-    t.className = 'toast toast-success';
-    t.textContent = msg;
+    t.className = 'toast';
+    t.setAttribute('role', 'status');
+    t.textContent = message;
     document.body.appendChild(t);
     setTimeout(() => t.remove(), 3000);
 }
 
-function updateDate() {
-    const now = new Date();
-    document.getElementById('date-display').textContent = lang === 'ar'
-        ? now.toLocaleDateString('ar-SA', {weekday:'long',year:'numeric',month:'long',day:'numeric'})
-        : now.toLocaleDateString('en-US', {weekday:'long',year:'numeric',month:'long',day:'numeric'});
-}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { if (b.dataset.tab === 'browse') closeSurah(); switchTab(b.dataset.tab); } });
+$('lang-btn').addEventListener('click', toggleLang);
+$('dark-btn').addEventListener('click', () => { const dark = !isDark(); setTheme(dark); write('ayah-dark', dark ? 'dark' : ''); });
+$('random-btn').addEventListener('click', loadRandomAyah);
+$('copy-btn').addEventListener('click', copyAyah);
+$('share-btn').addEventListener('click', shareAyah);
+$('read-btn').addEventListener('click', () => { if (currentAyah) openSurah(currentAyah.surah); });
+$('surah-search').addEventListener('input', renderSurahGrid);
+$('surah-grid').addEventListener('click', e => { const b = e.target.closest('[data-surah]'); if (b) openSurah(+b.dataset.surah); });
+$('back-btn').addEventListener('click', () => { closeSurah(); window.scrollTo({ top: 0 }); });
+$('ayah-list').addEventListener('click', e => { const b = e.target.closest('[data-ayah]'); if (b) { switchTab('daily'); show(openedSurah, +b.dataset.ayah); } });
 
-function loadDua() {
-    const dua = DUAS[getDailyAyahIndex() % DUAS.length];
-    document.getElementById('dua-ar').textContent = dua.ar;
-    document.getElementById('dua-en').textContent = dua.en;
-}
-
-// ══════════════════════════════════════════════════════════════════════════
-// Init
-// ══════════════════════════════════════════════════════════════════════════
-document.addEventListener('DOMContentLoaded', () => {
-    // Dark mode
-    if (localStorage.getItem('ayah-dark') === 'dark') {
-        document.documentElement.setAttribute('data-theme', 'dark');
-        document.getElementById('dark-btn').textContent = '☀️';
-    }
-    // Visits
-    let visits = parseInt(localStorage.getItem('ayah-visits') || '0') + 1;
-    localStorage.setItem('ayah-visits', visits);
-    document.getElementById('visit-count').textContent = visits;
-    
-    updateDate();
-    loadDua();
-    renderSurahGrid();
-    loadDailyAyah();
-});
+setTheme(read('ayah-dark') === 'dark');
+updateDate();
+loadDua();
+renderSurahGrid();
+loadDailyAyah();
 </script>
+<!-- guide -->
+<dialog class="sq sq-notice" id="sq-notice" aria-labelledby="sq-nh" aria-describedby="sq-np">
+  <div class="sq-in">
+    <img src="about/mark.svg" width="52" height="52" alt="">
+    <h2 id="sq-nh"><span data-l="ar" lang="ar" dir="rtl">تنويه</span><span data-l="en" lang="en" dir="ltr">Disclaimer</span></h2>
+    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">آية اليوم عمل مستقل لعلي العنزي ولا يمثل جهة رسمية، ويأتي النص القرآني والترجمة من خدمة AlQuran Cloud عند فتح الصفحة، والترجمة تقرب المعنى ولا تقوم مقام النص العربي، أما التفسير والأحكام الشرعية فيسأل عنها أهل العلم.</span><span data-l="en" lang="en" dir="ltr">Daily Ayah is independent work by Ali AlEnezi and speaks for no official body. The Quran text and its translation come from the AlQuran Cloud service when the page opens. A translation conveys the meaning and does not replace the Arabic. For tafsir and religious rulings, ask a scholar.</span></p>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-enter autofocus><span data-l="ar" lang="ar" dir="rtl">ابدأ الاستخدام</span><span data-l="en" lang="en" dir="ltr">Continue</span></button>
+      <button type="button" class="sq-text" data-tour><span data-l="ar" lang="ar" dir="rtl">جولة في الأداة</span><span data-l="en" lang="en" dir="ltr">Take the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<dialog class="sq sq-tour" id="sq-tour" aria-label="جولة في الأداة | A tour of the tool">
+  <div class="sq-ring" aria-hidden="true"></div>
+  <div class="sq-card">
+    <p class="sq-n"></p>
+    <div aria-live="polite">
+      <div class="sq-step" data-at="#verse" hidden><h2><span data-l="ar" lang="ar" dir="rtl">آية اليوم</span><span data-l="en" lang="en" dir="ltr">Verse of the day</span></h2><p><span data-l="ar" lang="ar" dir="rtl">آية واحدة لكل يوم، على ترتيب المصحف.</span><span data-l="en" lang="en" dir="ltr">One verse for each day, in the order of the Quran.</span></p></div>
+      <div class="sq-step" data-at="#actions" hidden><h2><span data-l="ar" lang="ar" dir="rtl">مع الآية</span><span data-l="en" lang="en" dir="ltr">With the verse</span></h2><p><span data-l="ar" lang="ar" dir="rtl">انسخها أو شاركها، أو اعرض آية أخرى، أو اقرأ سورتها كاملة.</span><span data-l="en" lang="en" dir="ltr">Copy it or share it, show another one, or read its whole surah.</span></p></div>
+      <div class="sq-step" data-at="#dua" hidden><h2><span data-l="ar" lang="ar" dir="rtl">دعاء اليوم</span><span data-l="en" lang="en" dir="ltr">Supplication of the day</span></h2><p><span data-l="ar" lang="ar" dir="rtl">دعاء من القرآن أو الحديث، وتحته مصدره.</span><span data-l="en" lang="en" dir="ltr">A supplication from the Quran or the hadith, with its source under it.</span></p></div>
+      <div class="sq-step" data-at="[data-tab=&quot;browse&quot;]" hidden><h2><span data-l="ar" lang="ar" dir="rtl">السور</span><span data-l="en" lang="en" dir="ltr">The surahs</span></h2><p><span data-l="ar" lang="ar" dir="rtl">هنا سور القرآن كلها، وتبحث فيها بالاسم أو الرقم.</span><span data-l="en" lang="en" dir="ltr">All the surahs are here, and you can search them by name or number.</span></p></div>
+      <div class="sq-step" data-at="[data-tab=&quot;about&quot;]" hidden><h2><span data-l="ar" lang="ar" dir="rtl">المصادر</span><span data-l="en" lang="en" dir="ltr">Sources</span></h2><p><span data-l="ar" lang="ar" dir="rtl">من أين يأتي النص والترجمة.</span><span data-l="en" lang="en" dir="ltr">Where the text and the translation come from.</span></p></div>
+    </div>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-next><span class="more"><span data-l="ar" lang="ar" dir="rtl">التالي</span><span data-l="en" lang="en" dir="ltr">Next</span></span><span class="last"><span data-l="ar" lang="ar" dir="rtl">إنهاء</span><span data-l="en" lang="en" dir="ltr">Done</span></span></button>
+      <button type="button" class="sq-text" data-back><span data-l="ar" lang="ar" dir="rtl">السابق</span><span data-l="en" lang="en" dir="ltr">Back</span></button>
+      <button type="button" class="sq-text" data-end><span data-l="ar" lang="ar" dir="rtl">إنهاء الجولة</span><span data-l="en" lang="en" dir="ltr">End the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<script src="about/guide.js" data-key="daily-ayah-notice" defer></script>
+<!-- /guide -->
 </body>
 </html>
