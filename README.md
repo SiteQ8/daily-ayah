@@ -1,126 +1,80 @@
+<!-- logo -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
+    <img src="docs/about/logo.svg" height="84" alt="Daily Ayah">
+  </picture>
+</p>
+<!-- /logo -->
+
 # آية اليوم | Daily Ayah
 
-<p align="center">
-  <a href="https://siteq8.github.io/daily-ayah"><img src="https://img.shields.io/badge/🚀-Live_Demo-10b981?style=flat-square" alt="Live Demo"/></a>
-  <a href="#"><img src="https://img.shields.io/badge/Quran-6236_Ayahs-c9a961?style=flat-square" alt="Ayahs"/></a>
-  <a href="#"><img src="https://img.shields.io/badge/Surahs-114-1a3a52?style=flat-square" alt="Surahs"/></a>
-  <a href="#"><img src="https://img.shields.io/badge/Script-Uthmani-3b82f6?style=flat-square" alt="Uthmani"/></a>
-  <a href="#"><img src="https://img.shields.io/badge/Translation-Sahih_International-059669?style=flat-square" alt="Translation"/></a>
-  <a href="#"><img src="https://img.shields.io/badge/lang-AR%20%7C%20EN-c9a961?style=flat-square" alt="Bilingual"/></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-gold?style=flat-square" alt="License"/></a>
-</p>
+<p align="center">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
 
-**The complete Holy Quran, 114 Surahs, 6,236 Ayahs**, in a beautiful, responsive daily ayah web app with authenticated Arabic text (Uthmani script) and verified English translation (Sahih International).
+<p align="center">«إِنَّ مَعَ الْعُسْرِ يُسْرًا»<br>الشرح 94:5</p>
 
-🔗 **Live Demo:** [https://siteq8.github.io/daily-ayah](https://siteq8.github.io/daily-ayah)
+One verse of the Quran a day, in the Uthmani script with its English translation, and the 114 surahs to read: [siteq8.github.io/daily-ayah](https://siteq8.github.io/daily-ayah/).
 
----
+![The verse of the day, with its translation and its place in the Quran](docs/about/shot-en.webp)
 
-## Quran Text Sources & Validation
+## What it does
 
-> **All Quran text in this app is sourced from authenticated, trusted origins. The Arabic text is never manually typed, it is fetched from validated API sources.**
+- Shows one verse for each day. The verses follow the order of the Quran, so the page goes through all 6,236 of them and begins again.
+- Opens any surah, found by its name in Arabic or English or by its number, with the translation under each verse
+- Shows another verse on request, copies or shares it with its place, and leads to its surah
+- Adds a supplication of the day from the Quran, the hadith or the adhkar, and gives the source of each verse and hadith
+- Reads in Arabic or English, by day or by night, on a phone or a desk
 
-| Component | Source | Validation |
-|-----------|--------|------------|
-| **Arabic Text** | Uthmani Script (خط عثماني) | King Fahd Complex for Printing the Holy Quran, Madinah |
-| **English Translation** | Sahih International | Authenticated translation reviewed by qualified scholars |
-| **Data API** | [AlQuran Cloud API](https://alquran.cloud) | Open-source Quran API serving the Uthmani edition |
-| **Surah Metadata** | 114 surahs, ayah counts, revelation types | Verified against King Fahd Mushaf (total: 6,236 ayahs) |
-| **Duas** | Quran & Sahih Hadith collections | With source reference (surah/hadith citation) |
+## Where the text comes from
 
-The app includes a runtime assertion that validates the total ayah count across all 114 surahs equals exactly **6,236**, the authenticated count of the Holy Quran.
+No verse is typed into this repository, apart from the basmala, which the page keeps for when the service is out of reach. The page reads the text when it opens:
 
----
+| Part | Source |
+|------|--------|
+| Arabic text | The `quran-uthmani` edition of [AlQuran Cloud](https://alquran.cloud/api) |
+| English translation | Saheeh International, the `en.sahih` edition of the same service |
+| Names and lengths of the surahs | A table in the page. It must add up to 6,236 verses, and the page checks that when it loads. |
+| Supplications | Ten, in the page, each with its surah and verse or its collection of hadith |
 
-## Features
+Two addresses are used. A request carries the number of the surah and the verse, and no account or key:
 
-### v2.0 (Current)
-- **Complete Quran**: All 114 surahs, all 6,236 ayahs accessible
-- **Daily Ayah**: Deterministic daily ayah cycling through the entire Quran (one new ayah per day)
-- **Surah Browser**: Browse all 114 surahs with search, view complete surah text
-- **Uthmani Script**: Authentic Arabic text using `Amiri Quran` font
-- **Sahih International**: Verified English translation
-- **Dark Mode**: Toggle with localStorage persistence
-- **Random Ayah**: Load any random ayah from the entire Quran
-- **Copy & Share**: Copy ayah text or use Web Share API
-- **Daily Dua**: Authentic supplications from Quran & Hadith with source citations
-- **Fully Responsive**: Desktop, tablet, mobile optimized
-- **Zero Dependencies**: Pure HTML/CSS/JS (API for Quran text)
-- ℹ️ **Source Attribution**: Full sources tab with links to Quran.com, AlQuran.cloud, Tanzil.net, QuranEnc.com
+| Address | Used for |
+|---------|----------|
+| `https://api.alquran.cloud/v1/ayah/{surah}:{verse}/editions/quran-uthmani,en.sahih` | One verse |
+| `https://api.alquran.cloud/v1/surah/{number}/editions/quran-uthmani,en.sahih` | A whole surah |
 
----
+A translation conveys the meaning of the Quran and does not replace the Arabic.
 
-## Quick Start
+## Run it
 
-### GitHub Pages (Recommended)
-1. Fork this repository
-2. Go to **Settings → Pages**
-3. Select source: `main` branch and `/docs` folder
-4. Your site publishes at `https://[username].github.io/daily-ayah/`
+The whole page is one file of HTML, CSS and JavaScript with no build step.
 
-### Local
 ```bash
 git clone https://github.com/SiteQ8/daily-ayah.git
 cd daily-ayah
-open docs/index.html
+python3 -m http.server 8000 --directory docs
 ```
 
-> **Note:** The app requires internet connection to fetch Quran text from the AlQuran Cloud API. Surah metadata (names, ayah counts) is embedded for offline browsing.
+Then open `http://localhost:8000`. It needs the internet for the text of the verses and for the Amiri typefaces. Without it, the list of surahs and the supplication still show.
 
----
+<!-- about -->
+## About
 
-## Architecture
+Daily Ayah is a page that shows one verse a day in the Uthmani script with its English translation, and opens any of the 114 surahs to read. It is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. It suits whoever wants to stop at one verse a day and its meaning. The verses follow the order of the Quran, from al-Fatihah to al-Nas.
 
-```
-daily-ayah/
-├── docs/
-│   └── index.html        # Complete app (HTML + CSS + JS)
-├── README.md              # This file
-├── LICENSE                # MIT License
-└── SECURITY.md            # Security policy
-```
+<div dir="rtl">
 
-### How It Works
+## عن الأداة
 
-1. **Daily Ayah**: Calculates a deterministic index from today's date, maps it to one of 6,236 ayahs, fetches from API
-2. **Surah Browser**: Renders 114 surah cards from embedded metadata, fetches full surah text on demand
-3. **API Source**: `api.alquran.cloud/v1`: fetches `quran-uthmani` (Arabic) + `en.sahih` (English) editions
-4. **Validation**: Console assertion verifies total ayah count = 6,236 on every page load
+آية اليوم صفحة تعرض كل يوم آية واحدة بالرسم العثماني مع ترجمة معناها بالإنجليزية، ومنها تقرأ سور القرآن كلها.
 
----
+أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت.
 
-## Quran API Details
+تناسب من يريد أن يقف كل يوم عند آية واحدة ومعناها، فالآيات تأتي على ترتيب المصحف من الفاتحة إلى الناس.
 
-The app uses the [AlQuran Cloud API](https://alquran.cloud/api):
-
-| Endpoint | Purpose |
-|----------|---------|
-| `/v1/ayah/{surah}:{ayah}/editions/quran-uthmani,en.sahih` | Fetch single ayah (Arabic + English) |
-| `/v1/surah/{number}/editions/quran-uthmani,en.sahih` | Fetch complete surah |
-
-The `quran-uthmani` edition provides the text as printed in the King Fahd Complex Mushaf.
-
----
-
-## Contributing
-
-Contributions welcome, especially:
-- Additional translations (Urdu, French, Turkish, Malay, etc.)
-- Accessibility improvements
-- Additional themes
-- Audio recitation integration
-- Tafsir (exegesis) overlay
-
----
+</div>
+<!-- /about -->
 
 ## License
 
-MIT License, see [LICENSE](LICENSE) for details.
-
----
-
-<p align="center">
-  <sub>بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</sub><br>
-  <sub>Built by <a href="https://github.com/SiteQ8">@SiteQ8</a>, Ali AlEnezi 🇰🇼</sub><br>
-  <sub>"إِنَّ مَعَ الْعُسْرِ يُسْرًا"، الشرح 94:5</sub>
-</p>
+The code is under the [MIT License](LICENSE).

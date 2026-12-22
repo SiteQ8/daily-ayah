@@ -215,7 +215,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
         <div><dt data-ar="النص العربي" data-en="The Arabic text">النص العربي</dt><dd data-ar="نسخة quran-uthmani بالرسم العثماني، تقرؤها الصفحة من خدمة AlQuran Cloud عند فتحها ولا يكتب منها شيء باليد." data-en="The quran-uthmani edition, in the Uthmani script, read from the AlQuran Cloud service when the page opens. None of it is typed by hand.">نسخة quran-uthmani بالرسم العثماني، تقرؤها الصفحة من خدمة AlQuran Cloud عند فتحها ولا يكتب منها شيء باليد.</dd></div>
         <div><dt data-ar="الترجمة الإنجليزية" data-en="The English translation">الترجمة الإنجليزية</dt><dd data-ar="ترجمة Saheeh International من الخدمة نفسها، وهي تقرب المعنى ولا تقوم مقام النص العربي." data-en="Saheeh International, from the same service. It conveys the meaning and does not replace the Arabic.">ترجمة Saheeh International من الخدمة نفسها، وهي تقرب المعنى ولا تقوم مقام النص العربي.</dd></div>
         <div><dt data-ar="السور" data-en="The surahs">السور</dt><dd data-ar="أسماء السور وأعداد آياتها محفوظة في الصفحة، ومجموعها 6236 آية في 114 سورة." data-en="Their names and lengths are kept in the page: 6,236 verses in 114 surahs.">أسماء السور وأعداد آياتها محفوظة في الصفحة، ومجموعها 6236 آية في 114 سورة.</dd></div>
-        <div><dt data-ar="دعاء اليوم" data-en="Supplication of the day">دعاء اليوم</dt><dd data-ar="عشرة أدعية من القرآن والحديث، وتحت كل دعاء مصدره." data-en="Ten supplications from the Quran and the hadith, with the source under each one.">عشرة أدعية من القرآن والحديث، وتحت كل دعاء مصدره.</dd></div>
+        <div><dt data-ar="دعاء اليوم" data-en="Supplication of the day">دعاء اليوم</dt><dd data-ar="عشرة أدعية من القرآن والحديث والأذكار، ومع كل آية أو حديث مصدره." data-en="Ten supplications from the Quran, the hadith and the adhkar. A verse or a hadith carries its source.">عشرة أدعية من القرآن والحديث والأذكار، ومع كل آية أو حديث مصدره.</dd></div>
       </dl>
       <h2 data-ar="للتحقق والاستزادة" data-en="To check a verse or read more">للتحقق والاستزادة</h2>
       <p class="links"><a href="https://quran.com" dir="ltr">quran.com</a> <a href="https://tanzil.net" dir="ltr">tanzil.net</a> <a href="https://quranenc.com" dir="ltr">quranenc.com</a> <a href="https://alquran.cloud" dir="ltr">alquran.cloud</a></p>
@@ -353,7 +353,7 @@ const DUAS = [
     {ar:"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",en:"Sufficient for us is Allah, and He is the best Disposer of affairs.",src:"آل عمران 3:173"},
     {ar:"رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً",en:"Our Lord, let not our hearts deviate after You have guided us and grant us from Yourself mercy.",src:"آل عمران 3:8"},
     {ar:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ",en:"Glory be to Allah and His is the praise, glory be to Allah the Supreme.",src:"حديث - البخاري"},
-    {ar:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ",en:"There is no power or might except by Allah the Most High, the Most Great.",src:"حديث - البخاري ومسلم"},
+    {ar:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ",en:"There is no power or might except by Allah the Most High, the Most Great.",src:""},
     {ar:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ",en:"O Allah, I seek refuge in You from worry and grief.",src:"حديث - البخاري"},
     {ar:"رَبَّنَا اغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِي أَمْرِنَا",en:"Our Lord, forgive us our sins and our transgressions in our affairs.",src:"آل عمران 3:147"},
     {ar:"رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي",en:"My Lord, make me an establisher of prayer, and from my descendants.",src:"إبراهيم 14:40"}
@@ -537,6 +537,7 @@ function loadDua() {
     $('dua-ar').textContent = dua.ar;
     $('dua-en').textContent = dua.en;
     $('dua-src').textContent = dua.src.replace(' - ', '، ');
+    $('dua-src').hidden = !dua.src;
 }
 
 function toggleLang() {
@@ -601,7 +602,7 @@ loadDailyAyah();
     <div aria-live="polite">
       <div class="sq-step" data-at="#verse" hidden><h2><span data-l="ar" lang="ar" dir="rtl">آية اليوم</span><span data-l="en" lang="en" dir="ltr">Verse of the day</span></h2><p><span data-l="ar" lang="ar" dir="rtl">آية واحدة لكل يوم، على ترتيب المصحف.</span><span data-l="en" lang="en" dir="ltr">One verse for each day, in the order of the Quran.</span></p></div>
       <div class="sq-step" data-at="#actions" hidden><h2><span data-l="ar" lang="ar" dir="rtl">مع الآية</span><span data-l="en" lang="en" dir="ltr">With the verse</span></h2><p><span data-l="ar" lang="ar" dir="rtl">انسخها أو شاركها، أو اعرض آية أخرى، أو اقرأ سورتها كاملة.</span><span data-l="en" lang="en" dir="ltr">Copy it or share it, show another one, or read its whole surah.</span></p></div>
-      <div class="sq-step" data-at="#dua" hidden><h2><span data-l="ar" lang="ar" dir="rtl">دعاء اليوم</span><span data-l="en" lang="en" dir="ltr">Supplication of the day</span></h2><p><span data-l="ar" lang="ar" dir="rtl">دعاء من القرآن أو الحديث، وتحته مصدره.</span><span data-l="en" lang="en" dir="ltr">A supplication from the Quran or the hadith, with its source under it.</span></p></div>
+      <div class="sq-step" data-at="#dua" hidden><h2><span data-l="ar" lang="ar" dir="rtl">دعاء اليوم</span><span data-l="en" lang="en" dir="ltr">Supplication of the day</span></h2><p><span data-l="ar" lang="ar" dir="rtl">دعاء يتغير كل يوم، ومع الآية أو الحديث مصدره.</span><span data-l="en" lang="en" dir="ltr">It changes every day, and a verse or a hadith carries its source.</span></p></div>
       <div class="sq-step" data-at="[data-tab=&quot;browse&quot;]" hidden><h2><span data-l="ar" lang="ar" dir="rtl">السور</span><span data-l="en" lang="en" dir="ltr">The surahs</span></h2><p><span data-l="ar" lang="ar" dir="rtl">هنا سور القرآن كلها، وتبحث فيها بالاسم أو الرقم.</span><span data-l="en" lang="en" dir="ltr">All the surahs are here, and you can search them by name or number.</span></p></div>
       <div class="sq-step" data-at="[data-tab=&quot;about&quot;]" hidden><h2><span data-l="ar" lang="ar" dir="rtl">المصادر</span><span data-l="en" lang="en" dir="ltr">Sources</span></h2><p><span data-l="ar" lang="ar" dir="rtl">من أين يأتي النص والترجمة.</span><span data-l="en" lang="en" dir="ltr">Where the text and the translation come from.</span></p></div>
     </div>

@@ -1,8 +1,8 @@
 # Security Policy
 
 ## Data Privacy
-This app fetches Quran text from api.alquran.cloud — a public, open-source API.
-No personal data is collected, stored, or transmitted. Visit count is stored in browser localStorage only.
+The page reads the text of the Quran from api.alquran.cloud, a public service, and its Arabic typefaces from Google Fonts.
+It collects nothing about you. The only thing it keeps is the light or dark theme you choose, in the local storage of your browser.
 
 ## Reporting Issues
 Email: Site@hotmail.com
