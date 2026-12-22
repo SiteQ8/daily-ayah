@@ -70,7 +70,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
 
 /* the supplication of the day */
 .dua { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 12px 56px; padding-block: 48px 64px; }
-.dua h2 { font-weight: 600; font-size: 1.375rem; line-height: 1.5; }
+.dua h2 { font-weight: 600; font-size: 1.375rem; line-height: 1.5; text-wrap: balance; }
 .dua .ar { font-family: var(--naskh); font-size: 1.5rem; line-height: 2.1; }
 .dua .en { margin-top: 8px; color: var(--soft); text-align: start; }
 .dua .src { margin-top: 8px; color: var(--soft); font-size: .875rem; }
@@ -91,6 +91,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
 .surahs .t { display: grid; justify-items: start; line-height: 1.55; }
 .surahs .t b { font-weight: 600; font-size: 1.0625rem; }
 .surahs .t span, .surahs .m { color: var(--soft); font-size: .8125rem; }
+[dir='rtl'] .surahs .t span { text-align: right; }
 .surahs .m { text-align: end; line-height: 1.6; }
 .none { padding-block: 32px; color: var(--soft); }
 .back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 8px; padding: 0; border: 0; background: none; color: var(--blue); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
@@ -212,7 +213,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
     <section class="plain wrap">
       <h1 data-ar="المصادر" data-en="Sources">المصادر</h1>
       <dl class="texts">
-        <div><dt data-ar="النص العربي" data-en="The Arabic text">النص العربي</dt><dd data-ar="نسخة quran-uthmani بالرسم العثماني، تقرؤها الصفحة من خدمة AlQuran Cloud عند فتحها ولا يكتب منها شيء باليد." data-en="The quran-uthmani edition, in the Uthmani script, read from the AlQuran Cloud service when the page opens. None of it is typed by hand.">نسخة quran-uthmani بالرسم العثماني، تقرؤها الصفحة من خدمة AlQuran Cloud عند فتحها ولا يكتب منها شيء باليد.</dd></div>
+        <div><dt data-ar="النص العربي" data-en="The Arabic text">النص العربي</dt><dd data-ar="نسخة quran-uthmani بالرسم العثماني، تقرؤها الصفحة من خدمة AlQuran Cloud عند فتحها، ولا يحفظ في الصفحة منها إلا البسملة." data-en="The quran-uthmani edition, in the Uthmani script, read from the AlQuran Cloud service when the page opens. Only the basmala is kept in the page.">نسخة quran-uthmani بالرسم العثماني، تقرؤها الصفحة من خدمة AlQuran Cloud عند فتحها، ولا يحفظ في الصفحة منها إلا البسملة.</dd></div>
         <div><dt data-ar="الترجمة الإنجليزية" data-en="The English translation">الترجمة الإنجليزية</dt><dd data-ar="ترجمة Saheeh International من الخدمة نفسها، وهي تقرب المعنى ولا تقوم مقام النص العربي." data-en="Saheeh International, from the same service. It conveys the meaning and does not replace the Arabic.">ترجمة Saheeh International من الخدمة نفسها، وهي تقرب المعنى ولا تقوم مقام النص العربي.</dd></div>
         <div><dt data-ar="السور" data-en="The surahs">السور</dt><dd data-ar="أسماء السور وأعداد آياتها محفوظة في الصفحة، ومجموعها 6236 آية في 114 سورة." data-en="Their names and lengths are kept in the page: 6,236 verses in 114 surahs.">أسماء السور وأعداد آياتها محفوظة في الصفحة، ومجموعها 6236 آية في 114 سورة.</dd></div>
         <div><dt data-ar="دعاء اليوم" data-en="Supplication of the day">دعاء اليوم</dt><dd data-ar="عشرة أدعية من القرآن والحديث والأذكار، ومع كل آية أو حديث مصدره." data-en="Ten supplications from the Quran, the hadith and the adhkar. A verse or a hadith carries its source.">عشرة أدعية من القرآن والحديث والأذكار، ومع كل آية أو حديث مصدره.</dd></div>
@@ -352,9 +353,9 @@ const DUAS = [
     {ar:"رَبِّ زِدْنِي عِلْمًا",en:"My Lord, increase me in knowledge.",src:"طه 20:114"},
     {ar:"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",en:"Sufficient for us is Allah, and He is the best Disposer of affairs.",src:"آل عمران 3:173"},
     {ar:"رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً",en:"Our Lord, let not our hearts deviate after You have guided us and grant us from Yourself mercy.",src:"آل عمران 3:8"},
-    {ar:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ",en:"Glory be to Allah and His is the praise, glory be to Allah the Supreme.",src:"حديث - البخاري"},
+    {ar:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ",en:"Glory be to Allah and His is the praise, glory be to Allah the Supreme.",src:"رواه البخاري"},
     {ar:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ",en:"There is no power or might except by Allah the Most High, the Most Great.",src:""},
-    {ar:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ",en:"O Allah, I seek refuge in You from worry and grief.",src:"حديث - البخاري"},
+    {ar:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ",en:"O Allah, I seek refuge in You from worry and grief.",src:"رواه البخاري"},
     {ar:"رَبَّنَا اغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِي أَمْرِنَا",en:"Our Lord, forgive us our sins and our transgressions in our affairs.",src:"آل عمران 3:147"},
     {ar:"رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي",en:"My Lord, make me an establisher of prayer, and from my descendants.",src:"إبراهيم 14:40"}
 ];
@@ -362,10 +363,11 @@ const DUAS = [
 // ---------- the text, from AlQuran Cloud ----------
 const API_BASE = 'https://api.alquran.cloud/v1';
 const EDITIONS = 'editions/quran-uthmani,en.sahih';
+const ask = path => fetch(`${API_BASE}/${path}/${EDITIONS}`, { signal: AbortSignal.timeout(9000) });   // no answer in 9 seconds counts as a failure
 
 async function fetchAyah(surah, ayah) {
     try {
-        const res = await fetch(`${API_BASE}/ayah/${surah}:${ayah}/${EDITIONS}`);
+        const res = await ask(`ayah/${surah}:${ayah}`);
         if (!res.ok) throw new Error('answer ' + res.status);
         const data = await res.json();
         if (data.code !== 200 || !data.data || data.data.length < 2) throw new Error('no text in the answer');
@@ -378,7 +380,7 @@ async function fetchAyah(surah, ayah) {
 
 async function fetchSurah(number) {
     try {
-        const res = await fetch(`${API_BASE}/surah/${number}/${EDITIONS}`);
+        const res = await ask(`surah/${number}`);
         if (!res.ok) throw new Error('answer ' + res.status);
         const data = await res.json();
         if (data.code !== 200) throw new Error('no text in the answer');
@@ -417,14 +419,14 @@ function displayAyah(data) {
     $('verse-en').textContent = data.en;
     $('surah-ref').textContent = reference(data);
     $('verse-note').hidden = !data.kept;
-    $('verse-note').textContent = data.kept ? say('تعذر الوصول إلى خدمة النص، فهذه آية محفوظة في الصفحة، وتعود آية اليوم مع عودة الاتصال.', 'The text service could not be reached, so this is a verse kept in the page. The verse of the day returns with the connection.') : '';
+    $('verse-note').textContent = data.kept ? say('تعذر الوصول إلى خدمة النص، فهذه آية محفوظة في الصفحة، ولترى آية اليوم حدث الصفحة بعد قليل.', 'The text service could not be reached, so this is a verse kept in the page. Reload the page in a while to see the verse of the day.') : '';
 }
 
 function waiting() {
     $('verse-ar').className = 'ar long';
     $('verse-ar').textContent = '';
     $('verse-en').textContent = '';
-    $('surah-ref').textContent = say('تحضر الآية الآن', 'Fetching the verse');
+    $('surah-ref').textContent = say('تصل الآية بعد لحظات', 'Fetching the verse');
     $('verse-note').hidden = true;
 }
 
@@ -454,7 +456,7 @@ async function show(surah, ayah) {
     if (data) displayAyah(data);
     else {
         if (before) displayAyah(before);
-        showToast(say('تعذر الوصول إلى خدمة النص، فتحقق من اتصالك', 'The text service could not be reached. Check your connection.'));
+        showToast(say('تعذر الوصول إلى خدمة النص، فتحقق من اتصالك.', 'The text service could not be reached. Check your connection.'));
     }
 }
 
@@ -499,7 +501,7 @@ async function openSurah(number) {
     nameSurah(s);
     // al-Tawbah opens without it, and in al-Fatihah it is the first verse
     $('viewer-bismillah').hidden = number === 9 || number === 1;
-    $('ayah-list').innerHTML = `<p class="none">${say('تحضر السورة الآن', 'Fetching the surah')}</p>`;
+    $('ayah-list').innerHTML = `<p class="none">${say('تصل السورة بعد لحظات', 'Fetching the surah')}</p>`;
     const data = await fetchSurah(number);
     if (openedSurah !== number) return;
     $('ayah-list').innerHTML = data
@@ -536,7 +538,7 @@ function loadDua() {
     const dua = DUAS[getDailyAyahIndex() % DUAS.length];
     $('dua-ar').textContent = dua.ar;
     $('dua-en').textContent = dua.en;
-    $('dua-src').textContent = dua.src.replace(' - ', '، ');
+    $('dua-src').textContent = dua.src;
     $('dua-src').hidden = !dua.src;
 }
 

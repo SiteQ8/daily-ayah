@@ -60,7 +60,7 @@ Then open `http://localhost:8000`. It needs the internet for the text of the ver
 <!-- about -->
 ## About
 
-Daily Ayah is a page that shows one verse a day in the Uthmani script with its English translation, and opens any of the 114 surahs to read. It is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. It suits whoever wants to stop at one verse a day and its meaning. The verses follow the order of the Quran, from al-Fatihah to al-Nas.
+Daily Ayah is a page that shows one verse a day in the Uthmani script with its English translation, and opens any of the 114 surahs to read. It is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. The page suits whoever wants to stop at one verse a day and its meaning. The verses follow the order of the Quran, from al-Fatihah to al-Nas.
 
 <div dir="rtl">
 
@@ -68,9 +68,9 @@ Daily Ayah is a page that shows one verse a day in the Uthmani script with its E
 
 آية اليوم صفحة تعرض كل يوم آية واحدة بالرسم العثماني مع ترجمة معناها بالإنجليزية، ومنها تقرأ سور القرآن كلها.
 
-أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت.
+الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت.
 
-تناسب من يريد أن يقف كل يوم عند آية واحدة ومعناها، فالآيات تأتي على ترتيب المصحف من الفاتحة إلى الناس.
+تناسب الصفحة من يريد أن يقف كل يوم عند آية واحدة ومعناها، فالآيات تأتي على ترتيب المصحف من الفاتحة إلى الناس.
 
 </div>
 <!-- /about -->
