@@ -7,7 +7,7 @@
 </p>
 <!-- /logo -->
 
-# آية اليوم | Daily Ayah
+# Daily Ayah
 
 <p align="center">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
 
