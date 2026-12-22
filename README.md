@@ -19,7 +19,7 @@ One verse of the Quran a day, in the Uthmani script with its English translation
 
 ## What it does
 
-- Shows one verse for each day. The verses follow the order of the Quran, so the page goes through all 6,236 of them and begins again.
+- Shows one verse for each day in the order of the Quran, so the page goes through all 6,236 of them and begins again
 - Opens any surah, found by its name in Arabic or English or by its number, with the translation under each verse
 - Shows another verse on request, copies or shares it with its place, and leads to its surah
 - Adds a supplication of the day from the Quran, the hadith or the adhkar, and gives the source of each verse and hadith
