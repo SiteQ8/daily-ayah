@@ -11,7 +11,7 @@
 
 <p align="center">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
 
-<p align="center">«إِنَّ مَعَ الْعُسْرِ يُسْرًا»<br>الشرح 94:5</p>
+<p align="center">«إِنَّ مَعَ الْعُسْرِ يُسْرًا»<br>الشرح 94:6</p>
 
 One verse of the Quran a day, in the Uthmani script with its English translation, and the 114 surahs to read: [siteq8.github.io/daily-ayah](https://siteq8.github.io/daily-ayah/).
 
