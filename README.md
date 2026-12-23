@@ -1,33 +1,30 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
-    <img src="docs/about/logo.svg" height="84" alt="Daily Ayah">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="docs/about/mark.svg" width="36" height="36" alt="" align="center"> Daily Ayah
 
-# Daily Ayah
+<!-- film -->
+![Ten seconds of Daily Ayah: the verse of 5 October with its meaning in English and its place in the Quran, then a reader types sovereignty and the whole surah Al-Mulk opens](docs/about/flow-en.gif)
+
+One verse a day.
+
+**[Open it](https://siteq8.github.io/daily-ayah/)** | [How it works](https://siteq8.github.io/daily-ayah/about/en/) | [بالعربية](#بالعربية)
+<!-- /film -->
 
 <p align="center">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
 
 <p align="center">«إِنَّ مَعَ الْعُسْرِ يُسْرًا»<br>الشرح 94:6</p>
 
-One verse of the Quran a day, in the Uthmani script with its English translation, and the 114 surahs to read: [siteq8.github.io/daily-ayah](https://siteq8.github.io/daily-ayah/).
-
-![The verse of the day, with its translation and its place in the Quran](docs/about/shot-en.webp)
+One verse of the Quran a day, in the Uthmani script with its English translation, and the 114 surahs to read.
 
 ## What it does
 
 - Shows one verse for each day in the order of the Quran, so the page goes through all 6,236 of them and begins again
 - Opens any surah, found by its name in Arabic or English or by its number, with the translation under each verse
-- Shows another verse on request, copies or shares it with its place, and leads to its surah
+- Shows another verse on request and leads back to the one of the day, copies or shares it with its place, and opens its surah
 - Adds a supplication of the day from the Quran, the hadith or the adhkar, and gives the source of each verse and hadith
 - Reads in Arabic or English, by day or by night, on a phone or a desk
 
 ## Where the text comes from
 
-No verse is typed into this repository, apart from the basmala, which the page keeps for when the service is out of reach. The page reads the text when it opens:
+No verse is typed by hand. The page keeps the basmala for when the service is out of reach and reads the rest when it opens. [The page about it](https://siteq8.github.io/daily-ayah/about/en/) shows one verse as an example, copied by a script from the same edition.
 
 | Part | Source |
 |------|--------|
@@ -55,22 +52,26 @@ cd daily-ayah
 python3 -m http.server 8000 --directory docs
 ```
 
-Then open `http://localhost:8000`. It needs the internet for the text of the verses and for the Amiri typefaces. Without it, the list of surahs and the supplication still show.
+Then open `http://localhost:8000`. It needs the internet only for the text of the verses, because the typefaces are in `docs/about/fonts`. Without a connection, the list of surahs and the supplication still show.
 
 <!-- about -->
-## About
-
-Daily Ayah is a page that shows one verse a day in the Uthmani script with its English translation, and opens any of the 114 surahs to read. It is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. The page suits whoever wants to stop at one verse a day and its meaning. The verses follow the order of the Quran, from al-Fatihah to al-Nas.
+Daily Ayah is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <div dir="rtl">
 
-## عن الأداة
+## بالعربية
 
-آية اليوم صفحة تعرض كل يوم آية واحدة بالرسم العثماني مع ترجمة معناها بالإنجليزية، ومنها تقرأ سور القرآن كلها.
+<!-- film-ar -->
+![عشر ثوان من آية اليوم: آية يوم 5 أكتوبر ومعناها بالإنجليزية واسم سورتها ورقمها، ثم يكتب القارئ الملك في البحث فتفتح السورة كاملة](docs/about/flow.gif)
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت.
+آية كل يوم.
 
-تناسب الصفحة من يريد أن يقف كل يوم عند آية واحدة ومعناها، فالآيات تأتي على ترتيب المصحف من الفاتحة إلى الناس.
+**[افتحها](https://siteq8.github.io/daily-ayah/)** | [شرحها](https://siteq8.github.io/daily-ayah/about/)
+<!-- /film-ar -->
+
+تعرض الصفحة كل يوم آية واحدة بالرسم العثماني مع ترجمة معناها بالإنجليزية، وتأتي الآيات على ترتيب المصحف من الفاتحة إلى الناس، ومن أراد أن يقرأ أكثر فتح أي سورة باسمها أو رقمها، أما النص والترجمة فتقرؤهما الصفحة من خدمة AlQuran Cloud عند فتحها.
+
+آية اليوم من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 </div>
 <!-- /about -->

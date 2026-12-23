@@ -1,70 +1,63 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<!-- head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<title>About Daily Ayah</title>
-<meta name="description" content="Daily Ayah is a page that shows one verse a day in the Uthmani script with its English translation, and opens any of the 114 surahs to read.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Daily Ayah | One verse a day, in the order of the Quran</title>
+<meta name="description" content="One verse a day.">
 <meta name="author" content="Ali AlEnezi">
 <link rel="canonical" href="https://siteq8.github.io/daily-ayah/about/en/">
-<link rel="alternate" hreflang="en" href="https://siteq8.github.io/daily-ayah/about/en/">
 <link rel="alternate" hreflang="ar" href="https://siteq8.github.io/daily-ayah/about/">
+<link rel="alternate" hreflang="en" href="https://siteq8.github.io/daily-ayah/about/en/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="About Daily Ayah">
-<meta property="og:description" content="Daily Ayah is a page that shows one verse a day in the Uthmani script with its English translation, and opens any of the 114 surahs to read.">
+<meta property="og:title" content="Daily Ayah | One verse a day, in the order of the Quran">
+<meta property="og:description" content="One verse a day.">
 <meta property="og:url" content="https://siteq8.github.io/daily-ayah/about/en/">
-<meta property="og:image" content="https://siteq8.github.io/daily-ayah/about/share.jpg">
+<meta property="og:image" content="https://siteq8.github.io/daily-ayah/about/share-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="../mark.svg">
-<link rel="stylesheet" href="../about.css">
+<link rel="stylesheet" href="../page.css">
+<script src="../film.js" defer></script>
+<script src="../years.js" defer></script>
+<!-- /head -->
 </head>
 <body>
-<a class="skip" href="#main">Skip to the content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="mark" href="../../"><img src="../mark.svg" width="44" height="44" alt=""><span>Daily Ayah</span></a>
-    <div class="ends">
-      <a class="lang" href="../" lang="ar" hreflang="ar">العربية</a>
-      <a class="open" href="../../">Open the page</a>
-    </div>
-  </div>
+<a class="skip" href="#why">Skip to how it works</a>
+<nav><a class="go" href="../../?lang=en">Open the page</a><a lang="ar" hreflang="ar" href="../">العربية</a></nav>
+<header>
+  <h1>Daily Ayah</h1>
+  <p class="ask">Open it today and you find one verse. Open it tomorrow and you find the one that follows it in the Quran.</p>
 </header>
-<main id="main">
-  <section class="head">
-    <div class="wrap">
-      <div class="say">
-        <h1 class="long">About <span class="name">Daily Ayah</span></h1>
-        <p class="lead">Daily Ayah is a page that shows one verse a day in the Uthmani script with its English translation, and opens any of the 114 surahs to read.</p>
-        <p class="lead">The page suits whoever wants to stop at one verse a day and its meaning. The verses follow the order of the Quran, from al-Fatihah to al-Nas.</p>
-        <p class="actions"><a class="btn" href="../../">Open the page</a></p>
-      </div>
-      <div class="stage alone">
-        <a class="screen" href="../../" tabindex="-1" aria-hidden="true"><img src="../shot-en.webp" width="1200" height="750" alt=""></a>
-      </div>
-    </div>
-  </section>
-  <section class="who" aria-labelledby="author">
-    <div class="wrap">
-      <div class="who-head">
-        <img class="who-face" src="../author.webp" width="440" height="440" alt="Ali AlEnezi" loading="lazy">
-        <h2 id="author">Ali AlEnezi</h2>
-        <p>Senior security architect in Kuwait</p>
-        <p><a href="https://3li.info" rel="author" dir="ltr">3li.info</a></p>
-      </div>
-      <dl class="who-facts"><div><dt>Security architecture</dt><dd>Leads security architecture at one of the largest financial institutions in Kuwait.</dd></div><div><dt>Committees</dt><dd>Chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.</dd></div><div><dt>Board</dt><dd>A former board member of one of the largest information technology companies in Kuwait.</dd></div><div><dt>Education</dt><dd>Two master’s degrees from Kuwait University, in information technology and in library and information science.</dd></div><div><dt>Research</dt><dd><a href="https://www.researchgate.net/publication/384449388">Published papers on applying security controls in Kuwait.</a></dd></div><div><dt>Tools</dt><dd><a href="https://github.com/SiteQ8">Cybersecurity tools for the Arabian Gulf, with their code on GitHub.</a></dd></div></dl>
-    </div>
-  </section>
-</main>
-<footer class="foot">
-  <div class="wrap">
-    <div><h2>Disclaimer</h2><p>Daily Ayah is independent work by Ali AlEnezi and speaks for no official body. The Quran text and its translation come from the AlQuran Cloud service when the page opens. A translation conveys the meaning and does not replace the Arabic. For tafsir and religious rulings, ask a scholar.</p></div>
-    <ul>
-      <li><a href="../../">Home</a></li>
-      <li><a href="https://github.com/SiteQ8/daily-ayah">Code on GitHub</a></li>
-      <li><a href="https://github.3li.info">All the tools</a></li>
-    </ul>
+<figure class="film"><video src="../flow-en.mp4" poster="../flow-en.jpg" data-phone="../flow-en-phone" width="1600" height="1088" loop muted playsinline preload="metadata" aria-label="Ten seconds of Daily Ayah: the verse of 5 October with its meaning in English and its place in the Quran, then a reader types sovereignty and the whole surah Al-Mulk opens"></video><figcaption>The verse of 5 October, its meaning and its place. Then <span class="held">Al-Mulk</span>, for somebody who wants to read on.</figcaption><button type="button" hidden></button></figure>
+<main>
+<section class="why" id="why">
+  <h2>Why this verse on this day</h2>
+  <p>Nobody picks the verse of the day. The count began on 1 January 2024 with the first verse of <span class="held">Al-Fatihah</span>, and it moves on by one verse a day. 5 October 2026 was day 1,009. The first six surahs hold 954 verses, which leaves 55, and so the page opened on this one.</p>
+  <blockquote>
+    <p class="verse" lang="ar" dir="rtl"><i aria-hidden="true">﴿</i><span data-verse="7:55">ٱدْعُوا۟ رَبَّكُمْ تَضَرُّعًۭا <span class="held">وَخُفْيَةً ۚ</span> إِنَّهُۥ لَا يُحِبُّ ٱلْمُعْتَدِينَ</span><i aria-hidden="true">﴾</i></p>
+    <p class="meaning" data-meaning="7:55">Call upon your Lord in humility and privately; indeed, He does not like transgressors.</p>
+    <p class="ref">Al-A'raf, verse 55</p>
+    <p class="ref">Translation by Saheeh International</p>
+  </blockquote>
+</section>
+<section class="all">
+  <h2>Seventeen years from the first surah to the last</h2>
+  <p>The Quran has 6,236 verses. The count reaches the last of them after seventeen years and 26 days, and on 27 January 2041 it is back at <span class="held">Al-Fatihah</span>.</p>
+  <p>Each dot is a day and its verse, and each line is a year. The dark ones have passed and the green one is today. A larger dot is the first verse of a surah.</p>
+  <div class="find" hidden>
+    <p> <select id="surah" aria-label="Surah"></select> <span id="when" role="status"></span></p>
+    <p>The verse of <input id="day" type="date" min="2024-01-01" max="2041-01-26" aria-label="Day"> <span id="which" role="status"></span></p>
   </div>
-</footer>
+  <div id="years" role="img" aria-label="The days of the whole Quran from 2024 to 2041, a line for each year and a dot for each day" data-lengths="7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6" data-names="Al-Fatihah|Al-Baqarah|Ali &#x27;Imran|An-Nisa|Al-Ma&#x27;idah|Al-An&#x27;am|Al-A&#x27;raf|Al-Anfal|At-Tawbah|Yunus|Hud|Yusuf|Ar-Ra&#x27;d|Ibrahim|Al-Hijr|An-Nahl|Al-Isra|Al-Kahf|Maryam|Taha|Al-Anbiya|Al-Hajj|Al-Mu&#x27;minun|An-Nur|Al-Furqan|Ash-Shu&#x27;ara|An-Naml|Al-Qasas|Al-Ankabut|Ar-Rum|Luqman|As-Sajdah|Al-Ahzab|Saba|Fatir|Ya-Sin|As-Saffat|Sad|Az-Zumar|Ghafir|Fussilat|Ash-Shura|Az-Zukhruf|Ad-Dukhan|Al-Jathiyah|Al-Ahqaf|Muhammad|Al-Fath|Al-Hujurat|Qaf|Adh-Dhariyat|At-Tur|An-Najm|Al-Qamar|Ar-Rahman|Al-Waqi&#x27;ah|Al-Hadid|Al-Mujadila|Al-Hashr|Al-Mumtahanah|As-Saff|Al-Jumu&#x27;ah|Al-Munafiqun|At-Taghabun|At-Talaq|At-Tahrim|Al-Mulk|Al-Qalam|Al-Haqqah|Al-Ma&#x27;arij|Nuh|Al-Jinn|Al-Muzzammil|Al-Muddaththir|Al-Qiyamah|Al-Insan|Al-Mursalat|An-Naba|An-Nazi&#x27;at|Abasa|At-Takwir|Al-Infitar|Al-Mutaffifin|Al-Inshiqaq|Al-Buruj|At-Tariq|Al-A&#x27;la|Al-Ghashiyah|Al-Fajr|Al-Balad|Ash-Shams|Al-Layl|Ad-Duhaa|Ash-Sharh|At-Tin|Al-Alaq|Al-Qadr|Al-Bayyinah|Az-Zalzalah|Al-Adiyat|Al-Qari&#x27;ah|At-Takathur|Al-Asr|Al-Humazah|Al-Fil|Quraysh|Al-Ma&#x27;un|Al-Kawthar|Al-Kafirun|An-Nasr|Al-Masad|Al-Ikhlas|Al-Falaq|An-Nas"></div>
+</section>
+<div class="two">
+<section class="more"><h2>When you want more than one verse</h2><p>The button under the verse opens its surah. From the list of surahs you open any other by its name or its number, and read it whole with the English under each verse. When you copy a verse to send it, the name of the surah and the number go with it. Below the verse is a supplication that changes every day.</p><p><a class="go" href="../../?lang=en">Open the page</a></p></section>
+<section class="no"><h2>What the page does not do</h2><p>It does not keep the text of the Quran. It reads it from the AlQuran Cloud service each time you open it. Without a connection it shows the basmala and tells you why.</p><p>The meaning is in English only. It conveys the Arabic and does not replace it. There is no tafsir, and no recitation to listen to.</p><p>It sends no reminder, and it does not remember where you stopped in a surah.</p></section>
+</div>
+</main>
+<footer><p>Daily Ayah is the work of <a href="https://3li.info">Ali AlEnezi</a>, a senior security architect in Kuwait and the author of <a href="https://cyberingulf.3li.info/">Cybersecurity in the Gulf</a>. It is independent and speaks for no official body.</p><p class="links"><a href="https://github.com/SiteQ8/daily-ayah">Code on GitHub</a> <a href="https://github.3li.info/">My other tools</a> <a lang="ar" hreflang="ar" href="../">العربية</a></p></footer>
 </body>
 </html>
