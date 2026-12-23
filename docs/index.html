@@ -430,9 +430,11 @@ function waiting() {
     $('verse-note').hidden = true;
 }
 
-// one verse a day, in the order of the Quran, from the first day of 2024
+// one verse a day, in the order of the Quran, from the first day of 2024. It counts days of the calendar and not
+// hours, so the verse changes at midnight in summer time too
 function getDailyAyahIndex() {
-    return Math.floor((new Date() - new Date(2024, 0, 1)) / 86400000) % TOTAL_AYAHS;
+    const now = new Date();
+    return Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(2024, 0, 1)) / 86400000) % TOTAL_AYAHS;
 }
 
 function ayahIndexToRef(index) {
