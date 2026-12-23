@@ -178,6 +178,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
           <button type="button" id="copy-btn" data-ar="نسخ الآية" data-en="Copy it">نسخ الآية</button>
           <button type="button" id="share-btn" data-ar="مشاركة" data-en="Share it">مشاركة</button>
           <button type="button" id="read-btn" data-ar="قراءة السورة" data-en="Read the surah">قراءة السورة</button>
+          <button type="button" id="today-btn" data-ar="العودة إلى آية اليوم" data-en="Back to the verse of the day" hidden>العودة إلى آية اليوم</button>
         </div>
       </div>
     </section>
@@ -411,6 +412,17 @@ function verses(n) {
 const revealed = s => s.type === 'Meccan' ? say('مكية', 'Meccan') : say('مدنية', 'Medinan');
 const reference = d => say(`سورة ${surahOf(d.surah).ar}، الآية ${d.ayah}`, `${surahOf(d.surah).en}, verse ${d.ayah}`);
 
+// the heading and the date belong to the verse of the day alone. Over any other verse the heading says what it is, and a button leads back
+function nameVerse(data) {
+    const day = ayahIndexToRef(getDailyAyahIndex());
+    const today = !data.kept && data.surah === day.surah && data.ayah === day.ayah;
+    const h = $('verse-h');
+    [h.dataset.ar, h.dataset.en] = today ? ['آية اليوم', 'Verse of the day'] : data.kept ? ['البسملة', 'The basmala'] : ['آية من المصحف', 'A verse of the Quran'];
+    h.textContent = say(h.dataset.ar, h.dataset.en);
+    $('date-display').hidden = !today;
+    $('today-btn').hidden = today || !!data.kept;
+}
+
 function displayAyah(data) {
     currentAyah = data;
     const box = $('verse-ar');
@@ -418,6 +430,7 @@ function displayAyah(data) {
     box.className = 'ar' + (data.ar.length > 700 ? ' whole' : data.ar.length > 230 ? ' long' : '');
     $('verse-en').textContent = data.en;
     $('surah-ref').textContent = reference(data);
+    nameVerse(data);
     $('verse-note').hidden = !data.kept;
     $('verse-note').textContent = data.kept ? say('تعذر الوصول إلى خدمة النص، فهذه آية محفوظة في الصفحة، ولترى آية اليوم حدث الصفحة بعد قليل.', 'The text service could not be reached, so this is a verse kept in the page. Reload the page in a while to see the verse of the day.') : '';
 }
@@ -573,6 +586,7 @@ $('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab
 $('lang-btn').addEventListener('click', toggleLang);
 $('dark-btn').addEventListener('click', () => { const dark = !isDark(); setTheme(dark); write('ayah-dark', dark ? 'dark' : ''); });
 $('random-btn').addEventListener('click', loadRandomAyah);
+$('today-btn').addEventListener('click', loadDailyAyah);
 $('copy-btn').addEventListener('click', copyAyah);
 $('share-btn').addEventListener('click', shareAyah);
 $('read-btn').addEventListener('click', () => { if (currentAyah) openSurah(currentAyah.surah); });
