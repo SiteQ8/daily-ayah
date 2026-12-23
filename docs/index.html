@@ -35,6 +35,7 @@ button { cursor: pointer; }
 a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: .3em; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 [hidden] { display: none !important; }
+.held { white-space: nowrap; }
 svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .wrap { width: min(1120px, 100% - 2 * var(--margin)); margin-inline: auto; }
 
@@ -423,10 +424,23 @@ function nameVerse(data) {
     $('today-btn').hidden = today || !!data.kept;
 }
 
+// A pause mark stands after a space in this text, so a line could break before it and leave it alone on the next one.
+// The word and its mark are held together here. The text itself stays as it came, letter for letter.
+function putVerse(box, text) {
+    box.textContent = '';
+    text.split(/((?:\u06de )?\S+(?: [\u06d6-\u06dd\u06e9])+|\u06de \S+)/).forEach((part, i) => {
+        if (i % 2 === 0) return box.append(part);
+        const held = document.createElement('span');
+        held.className = 'held';
+        held.textContent = part;
+        box.append(held);
+    });
+}
+
 function displayAyah(data) {
     currentAyah = data;
     const box = $('verse-ar');
-    box.textContent = data.ar;
+    putVerse(box, data.ar);
     box.className = 'ar' + (data.ar.length > 700 ? ' whole' : data.ar.length > 230 ? ' long' : '');
     $('verse-en').textContent = data.en;
     $('surah-ref').textContent = reference(data);
@@ -520,8 +534,10 @@ async function openSurah(number) {
     const data = await fetchSurah(number);
     if (openedSurah !== number) return;
     $('ayah-list').innerHTML = data
-        ? data.ar.map((a, i) => `<article class="ayah"><button type="button" data-ayah="${a.num}" aria-label="${say('اعرض الآية ' + a.num + ' وحدها', 'Show verse ' + a.num + ' alone')}">${a.num}</button><div><p class="ar" lang="ar" dir="rtl">${a.text}</p><p class="en" lang="en" dir="ltr">${data.en[i] ? data.en[i].text : ''}</p></div></article>`).join('')
+        ? data.ar.map(a => `<article class="ayah"><button type="button" data-ayah="${a.num}" aria-label="${say('اعرض الآية ' + a.num + ' وحدها', 'Show verse ' + a.num + ' alone')}">${a.num}</button><div><p class="ar" lang="ar" dir="rtl"></p><p class="en" lang="en" dir="ltr"></p></div></article>`).join('')
         : `<p class="none">${say('تعذر الوصول إلى خدمة النص، فتحقق من اتصالك ثم افتح السورة من جديد.', 'The text service could not be reached. Check your connection and open the surah again.')}</p>`;
+    // the text of another site is put in as text and never as markup
+    if (data) document.querySelectorAll('#ayah-list .ayah').forEach((n, i) => { putVerse(n.querySelector('.ar'), data.ar[i].text); n.querySelector('.en').textContent = data.en[i] ? data.en[i].text : ''; });
 }
 
 function closeSurah() {
